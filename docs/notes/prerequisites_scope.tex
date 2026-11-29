@@ -1,0 +1,278 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\1}{1}
+\newcommand{\Sch}{\mathfrak{S}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\DeclareMathOperator{\tr}{tr}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+\title{Restoring the printed arguments:\\ scope of the missing prerequisites}
+\author{Notes on the Lean formalization of the thesis}
+\date{29 November 2026}
+
+\begin{document}
+\maketitle
+
+\section*{1. Goal and ground rules}
+
+The aim is that Lean checks the arguments of the thesis as they are printed. A deviation from a
+printed argument stays only where the formal route is genuinely simpler, or where it removes a
+dependency on an external source (such as the direct proof of the Sobolev bound in
+Remark~2.2.2). Such places are collected for the later condensed version.
+
+This note is about the deviations of type~(a) in \lean{docs/notes/proof\_routes.pdf}: places where the
+formal proof took another route because the necessary mathematics is not in mathlib. For each of
+them it lists what the printed argument needs, which of it mathlib already provides (at the
+pinned version \lean{v4.37.0-rc1}), what has to be built, and an estimate of the work.
+
+\section*{2. What mathlib provides, and what it does not}
+
+\textbf{Available.} Partially defined operators (\lean{LinearPMap}) with closure, the adjoint of
+a densely defined operator, self-adjointness $A^*=A$, and the fact that adjoints are closed. The
+continuous functional calculus for bounded normal operators, in particular $\sqrt{T^*T}$ and
+the absolute value $|T|$ (\lean{ContinuousLinearMap.abs}). The Fourier transform on $L^2(\R^d)$
+as a unitary operator. Tempered distributions with derivatives, Fourier multipliers with
+symbols of temperate growth on $\mathcal S$ and $\mathcal S'$, the Sobolev (Bessel potential)
+spaces $H^{s,p}$ with their Fourier characterization for $p=2$, and the Fourier transform of a
+convolution. The Hermite polynomials (in the probabilists' normalization) with the formula
+through derivatives of the Gaussian. The Riesz--Markov--Kakutani theorem. Exterior powers of
+real finite-dimensional inner product spaces.
+
+\textbf{Not available.} Spectrum and resolvent of unbounded operators; the spectral theorem and
+any Borel functional calculus (bounded or unbounded); projection-valued measures; trace class,
+trace and Schatten classes on infinite-dimensional spaces (built in this project); singular
+values in infinite dimension (this project uses approximation numbers); Hermite functions as an
+orthonormal basis of $L^2(\R)$; the harmonic oscillator; a partial Fourier transform on
+$L^2(\R^2)$; multiplication operators on $L^2$ by bounded functions and Fourier multipliers on
+$L^2$ with bounded measurable symbols; magnetic Sobolev spaces.
+
+\section*{3. The deviations of type (a) and what they need}
+
+{\small
+\begin{longtable}{@{}p{0.22\textwidth}p{0.41\textwidth}p{0.1\textwidth}p{0.18\textwidth}@{}}
+\toprule
+Place & What the printed argument needs & Packages & Recommendation\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$P_{B,\Gamma}$, Prop.~2.1.2\,(i), $1_{\{B\}}(H_B)$ & $H_B$ as a self-adjoint operator, its
+  spectrum and spectral projections; $\ker(H_{A_L}-B)=V$ & U1--U3, H1, L1--L4 & restore\\
+Prop.~2.1.1, (2.11) & partial Fourier transform $F_2$, the transformation (2.14), the harmonic
+  oscillator and the Hermite basis; domains & F1, H1, H2, L3 & restore\\
+Lemma 2.1.3, (2.28)--(2.35) & $F_2$ as a unitary operator with its integral formula; Fourier
+  inversion in $L^2$ & F1 & restore\\
+Singular values (2.39)--(2.42) & $|T|$ (available), the non-increasing enumeration of the
+  eigenvalues of a positive compact operator, the singular value decomposition & B2 &
+  restore; prove $s_j(T)=a_{j-1}(T)$\\
+$\tr h(A)$ & $h(A)$ for compact self-adjoint $A$ and bounded, piecewise continuous $h$ (a Borel
+  calculus); trace of $h(A)$ & B1, B3 & restore\\
+(2.44), (2.45) & quoted from [BS87]: Ky Fan/Rotfel'd for (2.44), Horn's inequality for (2.45) &
+  B4 & state as quoted results; prove later (optional)\\
+Lemma 2.2.4, (4.141) & unitary Fourier transform on $L^2(\R)$ (available), multiplication by
+  $f\in L^2$ (unbounded), the product $f\mathcal F g\mathcal F^*$ and its kernel & F2, C3 &
+  restore\\
+Def.~4.2.5, 4.2.9, Rem.~4.2.10 & $S_l=\mathcal F^*f_l\mathcal F$, $K_l=\mathcal
+  F^*\1_{[-l,l]}\mathcal F$ on $L^2(\R)$; their kernels next to $\1_I$ & F2 & restore\\
+Lemma 4.2.2, (4.26)--(4.40) & only tools that now exist (Lemma 4.2.3, kernel calculus); the
+  integrals (4.29), (4.35), (4.39) & C1 & restore\\
+Lemma 4.3.2, (4.104)--(4.121) & the lattice sums (A.4)--(A.6) on $2\beta\Z$, the identity
+  (A.29), Gaussian integrals & C2 & restore\\
+Lemma 4.3.3 & $\mathrm{Op}_\alpha(\varphi\otimes\chi)$ as bounded operators; the identities
+  (4.126), (4.129), (4.132), (4.134) as operator identities & F2, C3 & restore\\
+Section 4.4, Steps (ii)--(iv) & the operators $h(A)$, the cut-offs $\zeta_\epsilon$, the
+  factorization $h=s_1g$, the functions $h_1\leq h\leq h_2$ of Step (iv) & B1, C4 & restore\\
+Lemma 2.3.3 & Tops{\o}e's inequality, quoted & -- & keep the direct proof (no external
+  source)\\
+Lemma A.3.2 & the cosine integral; the printed inequality is false as stated (erratum) & -- &
+  keep the elementary proof\\
+\end{longtable}
+}
+
+\section*{4. Work packages}
+
+Estimates are in lines of Lean in the style of the existing \lean{ForMathlib} files (statements,
+docstrings, proofs). For comparison: the project has about 35\,000 lines now.
+
+\textbf{B. Bounded operators.}
+\begin{description}[style=nextline,leftmargin=1.5em]
+\item[B1 Functional calculus of compact self-adjoint operators (800--1200 lines).] For compact
+  self-adjoint $A$ and bounded $h\colon\R\to\mathbb C$: $h(A)=\sum_\mu h(\mu)P_\mu$, $P_\mu$ the
+  projection onto $\ker(A-\mu)$, with convergence in the strong operator topology. Properties:
+  $h(A)x=h(\mu)x$ on eigenvectors, linearity and multiplicativity in $h$, $\bar h(A)=h(A)^*$,
+  $\|h(A)\|\leq\sup|h|$ on the spectrum, agreement with the continuous functional calculus of
+  mathlib for continuous $h$; for $h(0)=0$: $h(A)\in\Sch_1$ iff $\sum_\mu\dim\ker(A-\mu)|h(\mu)|<\infty$,
+  and then $\tr h(A)=\sum_\mu\dim\ker(A-\mu)\,h(\mu)$.
+\item[B2 Singular values as in (2.39) (800--1200 lines).] $\lambda_j(S)$ for positive compact
+  $S$ as the non-increasing enumeration of the positive eigenvalues with multiplicity, continued
+  by zeros; $s_j(T)=\lambda_j(|T|)$; the theorem $s_j(T)=a_{j-1}(T)$, so that everything proved
+  with approximation numbers is a statement about the singular values of the thesis; the
+  singular value decomposition (2.40)--(2.42); $\|T\|_{\Sch_q}$ as in (2.43).
+\item[B3 The main theorems as printed (about 300 lines).] Theorems 3.1.1, 3.1.3, 3.2.2 and (3.7)
+  with $\tr h(\1_\Lambda P\1_\Lambda)$ for the operator $h(\1_\Lambda P\1_\Lambda)$ of B1,
+  deduced from the present statements.
+\item[B4 (optional) (2.44) and (2.45) in full generality (2000--4000 lines).] Min-max for
+  compact self-adjoint operators, Ky Fan's inequality and Rotfel'd's trace inequality for
+  (2.44); Horn's inequality, via antisymmetric tensor powers, for (2.45). Until then the two
+  inequalities are stated as quoted results, like the other results from the literature; the
+  special cases used are proved.
+\end{description}
+
+\textbf{F. Fourier analysis on $L^2$.}
+\begin{description}[style=nextline,leftmargin=1.5em]
+\item[F1 Partial Fourier transform (1000--1500 lines).] $F_2$ on $L^2(\R^2)$ as a unitary
+  operator, with the integral formula for functions that are integrable in $x_2$; the
+  transformation $T$ of (2.14); conjugation of multiplication operators and of $\partial_{x_2}$.
+  Risk: measurability of $L^2(\R)$-valued functions, or an extension from a dense subspace.
+\item[F2 Multipliers (1000--1500 lines).] Multiplication by bounded measurable functions on
+  $L^2$ (generalizing \lean{indicatorCLM}); Fourier multipliers $\mathcal F^*m\mathcal F$ with
+  bounded symbols; the kernel of $\1_S\mathcal F^*m\mathcal F\1_I$; $S_l$, $K_l$ and
+  $K_l^2=K_l$; $\mathrm{Op}(\varphi\otimes\chi)=\varphi\,\mathcal F^*\chi\,\mathcal F$;
+  multiplication by $f\in L^2$ as a densely defined operator, for Lemma 2.2.4.
+\end{description}
+
+\textbf{U. Unbounded operators.}
+\begin{description}[style=nextline,leftmargin=1.5em]
+\item[U1 Spectrum and resolvent (1000--1500 lines).] On top of \lean{LinearPMap}: resolvent set
+  and spectrum of closed operators, eigenvalues and multiplicities, essential spectrum;
+  self-adjoint operators have real spectrum and $\|(A-z)^{-1}\|\leq|\mathrm{Im}\,z|^{-1}$;
+  conjugation by unitary operators.
+\item[U2 Functional calculus (1000--1500 lines).] Continuous functions vanishing at infinity of a
+  self-adjoint operator, through the bounded normal operator $(A-i)^{-1}$ and the continuous
+  functional calculus of mathlib; spectral projections $1_\Omega(A)$ for sets $\Omega$ that are
+  relatively open and closed in $\sigma(A)$. This covers every spectral projection that occurs:
+  $1_{\{B\}}(H_B)$ and the Fermi projection $1_{]-\infty,E_F[}(H_B)$, since $E_F$ lies in a
+  gap. The full spectral theorem with projection-valued measures and Borel functional calculus
+  (another 5000--8000 lines, via Riesz--Markov--Kakutani and the Cayley transform) is not
+  needed for the thesis and is left for later.
+\item[U3 Diagonal operators (600--1000 lines).] $A=\sum_n\lambda_nP_n$ for an orthogonal
+  decomposition and real $\lambda_n$: self-adjointness, spectrum, eigenspaces and the
+  functional calculus $f(A)=\sum_nf(\lambda_n)P_n$, consistent with U2.
+\end{description}
+
+\textbf{H. Harmonic oscillator.}
+\begin{description}[style=nextline,leftmargin=1.5em]
+\item[H1 Hermite functions (800--1200 lines).] $\varphi_n$ of (2.16) from mathlib's Hermite
+  polynomials; orthonormality; completeness in $L^2(\R)$ (if $f\perp x^ne^{-x^2/2}$ for all
+  $n$, the Fourier transform of $fe^{-x^2/2}$ vanishes); the equation
+  $-\varphi_n''+y^2\varphi_n=(2n+1)\varphi_n$; Schwartz class.
+\item[H2 The harmonic oscillator (500--800 lines).] $-\frac{d^2}{dy^2}+B^2y^2$ as a self-adjoint
+  operator, diagonal in the Hermite basis and equal to the closure of its restriction to
+  Schwartz functions; spectrum $\{B(2n+1)\}$.
+\end{description}
+
+\textbf{L. The Landau Hamiltonian (Section 2.1).}
+\begin{description}[style=nextline,leftmargin=1.5em]
+\item[L1 Definition (600--1000 lines).] The expression (2.1) on tempered distributions; the
+  magnetic Sobolev space (2.3) as domain; $H_A$ as an operator on $L^2(\R^2)$.
+\item[L2 Gauge transformations (about 500 lines).] (2.4), (2.5) with domains; Landau and
+  symmetric gauge.
+\item[L3 Proposition 2.1.1 (1500--2500 lines).] The conjugations (2.13), (2.15); self-adjointness
+  of $H_B$ on the magnetic Sobolev space; $\sigma(H_B)=\sigma_{\mathrm{ess}}(H_B)=\{B(2n+1)\}$;
+  (2.11). This is the hardest package: the domains, which the printed proof omits, have to be
+  identified.
+\item[L4 Proposition 2.1.2\,(i) (300--500 lines).] $\ker(H_{A_L}-B)=V$, $P=1_{\{B\}}(H_B)=P_\R$,
+  and the projections $P_\Gamma$ of the thesis.
+\end{description}
+
+\textbf{C. Printed computations of Chapter 4.}
+\begin{description}[style=nextline,leftmargin=1.5em]
+\item[C1] Lemma 4.2.2, (4.26)--(4.40) (800--1200 lines).
+\item[C2] Lemma 4.3.2, (4.104)--(4.121) with (A.4)--(A.6) and (A.29) (1200--2000 lines).
+\item[C3] Lemma 4.3.3 and Lemma 2.2.4 with operator identities and (4.141) (800--1200 lines).
+\item[C4] Section 4.4, Steps (ii)--(iv) (1000--1500 lines).
+\end{description}
+
+\textbf{Total.} About 15\,000--23\,000 lines without B4 and without the full spectral theorem,
+that is, roughly the size of the work of the last three days.
+
+\section*{5. Order}
+
+\begin{enumerate}[nosep]
+\item B1, B2, B3: the definitions behind all theorem statements ($h(A)$, singular values) as
+  printed. Immediately useful, and B1 is needed by C4.
+\item H1, U1, U3 (independent of each other), then U2.
+\item F1, then L1--L4: Section 2.1 as printed.
+\item F2, then C3; C1; C4; C2.
+\item Optional: B4, the full spectral theorem.
+\item The condensed version of the thesis.
+\end{enumerate}
+
+\section*{6. Status (29 November 2026, evening)}
+
+All packages except B4 and the full spectral theorem are implemented, without \lean{sorry}, with
+only Lean's three standard axioms; the full build and mathlib's linters pass (135 modules, about
+57\,000 lines, of which about 22\,000 are new).
+
+{\small
+\begin{longtable}{@{}p{0.12\textwidth}p{0.5\textwidth}p{0.3\textwidth}@{}}
+\toprule
+Package & What is proved & File (lines)\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+B1 & $h(A)$ for compact self-adjoint $A$; algebra; $=$ continuous functional calculus;
+  $\tr h(A)$ & \lean{EigenCalculus.lean} (636)\\
+B2 & singular values (2.39), $s_{j+1}=a_j$, (2.40)--(2.42) & \lean{SingularValueSeq.lean} (612)\\
+B3 & Theorems 3.1.1, 3.1.3, 3.2.2 and (3.7) as printed; (3.11) & \lean{PrintedStatements.lean}
+  (341)\\
+F1 & partial Fourier transform $F_2$ & \lean{PartialFourier.lean} (888)\\
+F2 & multiplication operators, Fourier multipliers, kernels, symmetries &
+  \lean{L2Multiplier.lean} (1417)\\
+U1 & resolvent, spectrum, $\sigma_{\mathrm{ess}}$, unitary conjugation & \lean{Spectrum.lean}
+  (1070)\\
+U2 & $f(A)$ for $f\in C_0$, spectral projections & \lean{FunctionalCalculus.lean} (1093)\\
+U3 & diagonal operators & \lean{Diagonal.lean} (943)\\
+H1, H2 & Hermite functions, harmonic oscillator & \lean{HermiteFunction.lean} (834),
+  \lean{HarmonicOscillator.lean} (1777)\\
+L1, L2 & $H_A$ on (2.3), gauges (2.4), (2.5), Poincar\'e lemma (2.6) &
+  \lean{MagneticHamiltonian.lean} (1262)\\
+L3 & Proposition 2.1.1 with domains, every $C^1$ gauge & \lean{LandauSpectrum.lean} (1589)\\
+L4 & (2.19)--(2.23), $P=1_{\{B\}}(H_B)$, Fermi projections, Definition 2.3.1, (2.68), (2.69) &
+  \lean{LandauLevelSpectral.lean} (781)\\
+C1 & Lemma 4.2.2, (4.21)--(4.40), as printed & \lean{OffDiagonalPrinted.lean} (1247)\\
+C2 & Lemma 4.3.2, (4.103)--(4.122), with (A.4)--(A.6), (A.29) &
+  \lean{KernelReplacementPrinted.lean} (2537)\\
+C3 & $S_l$, $K_l$, Lemma 2.2.4, (4.141); Lemma 4.3.3 with $\mathrm{Op}_l$ &
+  \lean{FourierMultiplierOperators.lean} (1051), \lean{PseudoDifferentialPrinted.lean} (1233)\\
+C4 & Section 4.4, Steps (ii)--(iv), with $h(A)$ & \lean{ClosingPrinted.lean} (1904)\\
+--- & Theorem 3.1.3 along the printed route & \lean{PrintedRoute.lean} (535)\\
+\end{longtable}
+}
+
+The printed arguments of Chapter 4 are formalized for the set $\Gamma$ of the thesis; the proofs
+used for the main results stay as they were (they cover all dilates $\beta\Gamma$, which
+Section 4.5 needs). Not done: B4 (the inequalities (2.44), (2.45) in full generality; they remain
+proved in the cases used), the full spectral theorem (not needed), and the clause of (2.3) that
+all weak derivatives up to second order exist (it follows from the other conditions by elliptic
+regularity; Proposition 2.1.1 is proved for the domain defined by the magnetic derivatives). The
+verification of the printed arguments found five new misprints and one imprecise erratum
+item; they are in the erratum (Section 3, now 63 items).
+
+\section*{7. Deviations of the other types}
+
+They are not part of this scope, but are listed for the condensed version. Type (b) (explicit
+bounds instead of asymptotics): (4.45), (4.92), Theorem 4.3.1 for small $\beta$; type (c)
+(only what is used later): the sharper estimates (5.44), (5.49), (5.52), (5.53), (5.61) in
+Chapter 5, which could be restored if they are wanted as printed; type (d) (fewer hypotheses):
+Lemma 1 of the erratum for $p=1$ and the corrected (5.2), which remove the dependence on
+[LSS21]; type (e) (organization of the proofs): partly covered by C1, C2, C4.
+
+\end{document}

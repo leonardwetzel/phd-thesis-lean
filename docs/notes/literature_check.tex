@@ -1,0 +1,308 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage[a4paper,margin=2.7cm]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+% Conventions of the thesis and of the erratum
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\geq}{\geqslant}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Cc}{\mathbb{C}}
+\newcommand{\1}{1}
+\newcommand{\Sch}{\mathfrak{S}}
+\DeclareMathOperator{\tr}{tr}
+
+% Names of Lean declarations and files
+\DeclareUrlCommand\lean{\urlstyle{tt}}
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_}
+\makeatother
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+\setlength{\emergencystretch}{3em}
+
+\title{The results quoted from the literature:\\ comparison with the original sources}
+\author{Notes on the Lean formalization of the thesis \cite{Wet25}}
+\date{28 November 2026}
+
+\begin{document}
+\maketitle
+
+\noindent
+The formal proof of Theorems~3.1.1 and~3.1.3 takes five results from the literature as
+hypotheses. This note compares each of them with its source: the statement in the source, the
+statement used in the thesis (or in the erratum), the choice of parameters which turns the
+first into the second, and the proposition that is assumed in Lean. The sources were read in
+the copies in the folder \lean{sources/}; for \cite{Sob14} this is the arXiv version
+(1310.2083v2), whose numbering agrees with the citations in the thesis.
+
+\textbf{Result.} In all five cases the statement used in the thesis is a special case of the
+statement in the source, and the proposition assumed in Lean follows from the statement in the
+source. The points where the specialization is not literal (a factor, a normalization, a gauge)
+are spelled out below; none of them is an error.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Source & Used for & Hypothesis in Lean\\
+\midrule
+\cite{BS80}, Corollary 3.5 & Lemma 2.2.3 & \lean{BirmanSolomyakSingularValueBound}\\
+\cite{BS77}, Theorem 11.1 & (2.63), Lemma 2.2.4 & \lean{BirmanSolomyakLatticeBound}\\
+\cite{LW80}, proof of Theorem 1 & (4.76) & \lean{LandauWidomAsymptotics}\\
+\cite{Sob14}, Theorem 4.6 & Lemma 4.3.3 & \lean{SobolevSchattenBound}\\
+\cite{LSS21}, Theorem 13 & erratum, Lemma 1 & \lean{LowestLandauLevelAreaLawBound}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%-----------------------------------------------------------
+\section{Lemma 2.2.3 and \cite[Corollary 3.5]{BS80}}
+
+\textbf{The source.} In \cite[Chapter~3]{BS80}, $(X,\rho)$ and $(Y,\tau)$ are $\sigma$-finite
+measure spaces, $T(x,y)$ is a kernel, and
+\[
+  (\mathbf{T}u)(y) = \int_X T(x,y)u(x)\,\rho(dx), \qquad
+  (\mathbf{T}'v)(x) = \int_Y T(x,y)v(y)\,\tau(dy)
+\]
+are the operators (3.1), (3.2) there; they have the same singular numbers. The basic estimate
+is \cite[(3.4), (3.5)]{BS80},
+\[
+  s_n(\mathbf{T}) = s_n(\mathbf{T}') \leq C\, n^{-(\gamma+\frac12)}\,
+  N\bigl(T \,\big|\, L_2(\tau)Y\,W^\alpha_p X\bigr)\,\|\rho\|_{(r)}^{1/2},
+  \qquad \gamma = \alpha/m \ \ (p \geq 2).
+\]
+Theorem~3.2 asserts this for the unit cube $X = Q^m$, for $p\alpha > m$ and $r = 1$, with
+$C = C(m,\alpha,p)$, for every finite measure $\rho$ on $Q^m$, every measure space $(Y,\tau)$ and
+every kernel with finite norm. Corollary~3.5 extends it to an arbitrary cube $Q \subset \R^m$:
+the estimate holds with a constant depending on the size of the cube, and \emph{for $|Q| \geq 1$
+the constant can be taken as $c(\alpha,m,p,r)\,|Q|^{\sigma}$ with
+$\sigma = \alpha m^{-1} - p^{-1}$ for $r=1$}. A footnote adds that the constant grows without
+bound as $|Q| \to 0$.
+
+The notation is fixed in \cite[Chapter~1, \S 1]{BS80}: for non-integer $\alpha$,
+\[
+  N^p\bigl(u \,\big|\, W^\alpha_p\Omega\bigr) = \|u\|^p_{L_p(\Omega)} +
+  \int_\Omega\!\int_\Omega \frac{|\nabla_{[\alpha]}u(x) - \nabla_{[\alpha]}u(y)|^p}
+  {|x-y|^{m+p(\alpha-[\alpha])}}\,dx\,dy ,
+\]
+(for integer $\alpha$ the double integral is replaced by $\int_\Omega |\nabla_\alpha u|^p dx$),
+$N^2(T\,|\,L_2(\tau)Y\,W^\alpha_p\Omega) = \int_Y N^2(T(\cdot,y)\,|\,W^\alpha_p\Omega)\,\tau(dy)$,
+and $\|\rho\|_{(1)} = \rho(X)$ is the total mass of the measure.
+
+\textbf{The specialization.} The thesis takes ``$I$ in place of $Q$, $m=1$, $p=2$, $r=1$,
+$\alpha=\gamma$'', with $\rho$ the Lebesgue measure on $I$, $(Y,\tau) = (\R, dy)$ and
+$Z = \mathbf{T}'$. Then:
+\begin{itemize}[nosep]
+\item $p\alpha > m$ reads $\gamma > \tfrac12$, which is the hypothesis of Lemma 2.2.3, and the
+  decay exponent is $\gamma_{\mathrm{BS}} + \tfrac12 = \gamma + \tfrac12$.
+\item The factor $|I|^\gamma$ in (2.59) is the product of two factors of the source: the constant
+  $c\,|I|^{\gamma-\frac12}$ of Corollary 3.5 and the factor $\|\rho\|_{(1)}^{1/2} = |I|^{1/2}$
+  in (3.4). The one-line proof in the thesis does not mention the second factor, but (2.59) is
+  correct as printed.
+\item The norm of the source is the norm $\|\cdot\|''_{H^s(I)}$ of (2.54) (the $L^2$ norm plus the
+  seminorm of the highest derivative). It is bounded by the norm (2.52) used in (2.58), with
+  constant $1$, so that no equivalence of norms (Remark 2.2.2~(i)), whose constants could depend
+  on $I$, is needed.
+\item The condition $|I| \geq 1$ in Lemma 2.2.3 is exactly the condition $|Q| \geq 1$ of the
+  corollary, and the constant is independent of the position of $I$.
+\end{itemize}
+Hence Lemma 2.2.3 is a special case of \cite[Corollary 3.5]{BS80}.
+
+\textbf{In Lean.} \lean{BirmanSolomyakSingularValueBound} is Lemma 2.2.3 for kernels
+$z \in L^2(I\times\R)$ which are $\lfloor\gamma\rfloor$ times continuously differentiable in the
+first variable, with singular values expressed as approximation numbers and the norm (2.52)
+written with classical derivatives. These are restrictions, so the proposition follows from the
+lemma.
+
+%-----------------------------------------------------------
+\section{The estimate (2.63) and \cite[Theorem 11.1]{BS77}}
+
+\textbf{The source.} \cite[(6.16)]{BS77} defines the operator $\mathbf{E}_{gh}$ on $L_2(\R^m)$
+with kernel $g(x)h(y)\exp(-ixy)$, and \cite[(6.27)]{BS77} the classes $G_{t,\sigma}$ with
+\[
+  N\bigl(f\,\big|\,G_{t,\sigma}\bigr) = \Bigl[\sum_k N^\sigma\bigl(f\,\big|\,L_tQ_k\bigr)\Bigr]^{1/\sigma},
+\]
+where $\R^m = \bigcup_k Q_k$ is a lattice of unit cubes. Theorem~11.1 states: if
+$g, h \in G_{2,\delta}$ with $0<\delta<2$, then $\mathbf{E}_{gh} \in \Sch_\delta$ and
+$\|\mathbf{E}_{gh}\|_\delta \leq C\,N(g\,|\,G_{2,\delta})\,N(h\,|\,G_{2,\delta})$.
+
+\textbf{The specialization.} For $m=1$ and the lattice of the intervals
+$[n-\tfrac12,n+\tfrac12]$, $N(\cdot\,|\,G_{2,\delta})$ is the quasi-norm $\|\cdot\|_{2,\delta}$ of
+(2.60), and the estimate is (2.63) word for word.
+
+\textbf{In Lean.} \lean{BirmanSolomyakLatticeBound} is (2.63) for $f,g\in L^2(\R)$ (so that the
+kernel is square integrable); Lemma 2.2.4 is derived from it.
+
+%-----------------------------------------------------------
+\section{The Widom formula (4.76) and \cite{LW80}}
+
+\textbf{The source.} With the unitary Fourier transform $F$, $P(S)$ denotes multiplication by
+$\chi_S$ and $Q(T) = F^{-1}P(T)F$, which for $T=[a,b]$ is the convolution with
+$(e^{ibs}-e^{ias})/(2\pi i s)$. For $A_c = P(0,c)\,Q(0,1)\,P(0,c)$ the proof of Theorem~1 shows
+\cite[p.~478]{LW80}: for every polynomial $P$ which vanishes at $0$ and at $1$,
+\[
+  \int_0^1 P(t)\,d_t\bigl[-N(A_c,t)\bigr] = \frac{\log c}{\pi^2}\int_0^1 P(t)\,\frac{dt}{t(1-t)}
+  + o(\log c), \qquad c \to \infty,
+\]
+where $N(A,t)$ is the number of eigenvalues of $A$ exceeding $t$; the left-hand side is
+$\tr P(A_c)$.
+
+\textbf{The specialization.} The operator of the thesis is
+$\1_{[0,1]}K_l\1_{[0,1]} = P(0,1)\,Q(-l,l)\,P(0,1)$, since $K_l$ has the kernel
+$\sin(l(x-y))/(\pi(x-y))$. By a shift in frequency and a dilation, which are the unitary
+equivalences (7)--(9) of \cite{LW80}, it is unitarily equivalent to $A_{2l}$. Hence
+$\tr p(\1_{[0,1]}K_l\1_{[0,1]}) = I(p)\log(2l) + o(\log l) = I(p)\log l + o(\log l)$ with
+$I(p) = \pi^{-2}\int_0^1 p(t)/(t(1-t))\,dt$, which is (4.76) with the functional (3.2). The
+citation ``Proof of Theorem~1'' in the thesis is accurate; the theorem itself is the statement
+about the counting function.
+
+\textbf{In Lean.} \lean{LandauWidomAsymptotics} is (4.76) literally, for polynomials with
+complex coefficients (the formula is linear in $p$).
+
+The second citation, \cite[Eq.~(12)]{LW80} for Lemma 4.2.3, is the bound
+$\|A\|_{\Sch_1} \leq \int \|p(\cdot,z)\|\,\|q(\cdot,z)\|\,dz$ for the operator with kernel
+$\int p(x,z)q(y,z)\,dz$. It is quoted correctly, and Lemma 4.2.3 is proved in the formalization;
+it is not a hypothesis.
+
+%-----------------------------------------------------------
+\section{Lemma 4.3.3 and \cite[Theorem 4.6]{Sob14}}
+
+\textbf{The source.} For a symbol $a(x,\xi)$ on $\R^d\times\R^d$ and $t = 0$,
+\[
+  \bigl(\mathrm{Op}_{\alpha,0}(a)u\bigr)(x) = \Bigl(\frac{\alpha}{2\pi}\Bigr)^{d}
+  \iint e^{i\alpha(x-y)\cdot\xi}\,a(x,\xi)\,u(y)\,dy\,d\xi, \qquad
+  P_{\Omega,\alpha} = \mathrm{Op}_\alpha(\chi_\Omega).
+\]
+In dimension $d=1$ the \emph{basic domains} are the half-lines $(-\infty,0)$ and $(0,\infty)$.
+Theorem~4.6 states: let $\Lambda$ and $\Omega$ be basic domains, $q\in(0,1]$,
+$n = [dq^{-1}]+1$, $m = [(d+1)q^{-1}]+1$; let the support of $a$ be contained in
+$B(u,\ell)\times B(\mu,\rho)$ and $\alpha\ell\rho \geq 2$. Then, for $t=0$ or $1$,
+\[
+  \bigl\|\chi_\Lambda\,\mathrm{Op}_{\alpha,t}(a)\,P_{\Omega,\alpha}\,(1-\chi_\Lambda)\bigr\|_{\Sch_q}
+  \leq C_q\,\bigl((\alpha\ell\rho)^{d-1}\log(\alpha\ell\rho)\bigr)^{1/q}\,
+  N^{(n,m)}(a;\ell,\rho),
+\]
+with $N^{(n,m)}(a;\ell,\rho) = \max_{k\leq n,\,r\leq m}\sup_{x,\xi}
+\ell^k\rho^r\,|\nabla_x^k\nabla_\xi^r a(x,\xi)|$ and a constant independent of $a$, $u$, $\mu$,
+$\ell$, $\rho$ and $\alpha$.
+
+\textbf{The use in the thesis.} In the proof of Lemma 4.3.3 the theorem is applied with $d=1$,
+$t=0$, $\alpha = l$, $\Lambda = (0,\infty)$, $\Omega = (-\infty,0)$ and the symbol
+$c_l^{(n)}(x,\xi) = \psi(x)f_l(x+n)\chi(\xi+1)$ of (4.135), whose support lies in
+$B(\tfrac12,1)\times B(0,3)$, so $\ell = 1$, $\rho = 3$. All hypotheses hold:
+\begin{itemize}[nosep]
+\item $\alpha\ell\rho = 3l \geq 2$, and $\log(3l) \leq 3\log l$ for $l\geq 2$.
+\item The half-lines are obtained from $[0,1]$ and $]{-1},1[$ by the decompositions (4.131),
+  (4.132) and the modulation (4.134), as the theorem requires.
+\item The thesis uses $\beta = \lceil q^{-1}\rceil+1$ and $\lceil 2q^{-1}\rceil+1$ derivatives where
+  the source needs $[q^{-1}]+1$ and $[2q^{-1}]+1$. This is harmless, because the symbol norm
+  increases with the number of derivatives.
+\item For a product symbol the norm $N^{(n,m)}$ is the product of the norms of the two factors.
+  The weights $\rho^r = 3^r$ and the derivatives of $\chi$ and $\psi$ are absorbed in the
+  constant, which then depends on $q$ only, as claimed in (4.136).
+\item The remark before (4.131), ``$\ell=1$ and $\rho=2$'', refers to the symbol $b_l^{(n)}$; the
+  theorem is applied to $c_l^{(n)}$, for which $\rho=3$ as stated before (4.136).
+\item The thesis writes the supports as closed intervals, $[-\tfrac12,\tfrac32]$ and $[-3,3]$,
+  while the balls in the source are open. This only requires choosing $\psi$ and $\chi$ with
+  supports in the open intervals, which is possible.
+\end{itemize}
+
+\textbf{In Lean.} \lean{SobolevSchattenBound} is the theorem for $d=1$, $t=0$ and product
+symbols $a(x,\xi)=\varphi(x)\chi(\xi)$, with $\lceil 1/q\rceil+1$ and $\lceil 2/q\rceil+1$
+derivatives. In this case $\mathrm{Op}_{\alpha,0}(a)P_{\Omega,\alpha}$ is the integral operator
+with kernel $\varphi(x)\,h(x-y)$, $h(s) = \frac{\alpha}{2\pi}\int_\Omega\chi(\xi)e^{i\alpha s\xi}d\xi$,
+which is how the operator is written in Lean. The proposition is a special case of the theorem,
+and Lemma 4.3.3 is derived from it formally.
+
+%-----------------------------------------------------------
+\section{Lemma 1 of the erratum and \cite[Theorem 13]{LSS21}}
+
+\textbf{The source.} \cite{LSS21} uses the symmetric gauge and the projections $P_\ell$ with the
+kernel \cite[(2.2)]{LSS21}; for $\ell=0$ it is
+$p_0(x,y) = \frac{B}{2\pi}e^{-B|x-y|^2/4}\,e^{i\frac{B}{2}(x_1y_2-x_2y_1)}$. A \emph{bounded
+region} is a finite union of bounded domains with pairwise disjoint closures. From Section~4.2
+on, $B=1$. Theorem~13 states: for a bounded Lipschitz region $\Lambda\subset\R^2$,
+$\ell\in\N_0$, $p\in(0,1]$ and $L_0>0$ there is a constant $C$ such that
+$\|\1_{L\Lambda}P_\ell(1-\1_{L\Lambda})\|_p^p \leq CL$ for all $L\geq L_0$.
+
+\textbf{The specialization.} The erratum takes $\Lambda = (-1,1)^2$, whose boundary is
+Lipschitz, $\ell=0$, $L_0=1$, $L=l$ and the exponent $2p\in(0,1]$ for $p\in(0,\tfrac12]$. Two
+points are not literal, and both are harmless:
+\begin{itemize}[nosep]
+\item The operator in the erratum, $\1_{\R^2\setminus[-l,l]^2}P_0\1_{[-l,l]^2}$, is the adjoint of
+  the operator in the theorem, so the singular values agree.
+\item The projection $P_0$ of the thesis belongs to the Landau gauge; its kernel (2.24) satisfies
+  $p(x,y) = e^{i\varphi(x)}\,\overline{p_0(x,y)}\,e^{-i\varphi(y)}$ with
+  $\varphi(x)=\tfrac{B}{2}x_1x_2$. A gauge transformation and the complex conjugation commute
+  with multiplication by indicator functions and preserve singular values. Hence the
+  quasi-norms of the two operators coincide.
+\end{itemize}
+
+\textbf{In Lean.} \lean{LowestLandauLevelAreaLawBound} is the bound in the form of the erratum,
+for the projection with the kernel (2.24), $B=1$, and all $l\geq1$.
+
+%-----------------------------------------------------------
+\section{Further citations}
+
+The remaining citations of these sources do not enter the formal proof as hypotheses.
+\cite[Chapter~11]{BS87} is the general reference for Sections 2.2.1--2.2.3; Proposition 2.2.1 and
+the properties of singular values and Schatten classes that are used are proved in the
+formalization. \cite[Theorem 11.2.11]{BS87}, the duality $\Sch_\infty^* \cong \Sch_1$, is quoted
+correctly in Appendix~B, which is not formalized. The $q$-triangle inequality (2.44) is a
+consequence of Rotfel'd's theorem and the H\"older inequality (2.45) of Horn's inequalities; both
+are stated, without proof, in \cite[Chapter~11, Section~5]{BS87} (see also \cite[\S 1]{BS77} and
+\cite[(2.1), (2.2)]{Sob14}). They are correct as stated. The formalization proves them in the
+cases that are used, and (2.44) for two arbitrary operators with the constant $2$.
+
+\begin{thebibliography}{LSS21}
+\bibitem[BS77]{BS77}
+M.~Sh.~Birman and M.~Z.~Solomyak.
+\newblock Estimates of singular numbers of integral operators.
+\newblock \emph{Russian Math. Surveys} \textbf{32}:1 (1977), 15--89.
+
+\bibitem[BS80]{BS80}
+M.~Sh.~Birman and M.~Z.~Solomyak.
+\newblock \emph{Quantitative Analysis in Sobolev Imbedding Theorems and Applications to Spectral
+Theory}.
+\newblock Amer. Math. Soc. Transl. (2) \textbf{114}, 1980.
+
+\bibitem[BS87]{BS87}
+M.~Sh.~Birman and M.~Z.~Solomyak.
+\newblock \emph{Spectral Theory of Self-Adjoint Operators in Hilbert Space}.
+\newblock Reidel, 1987.
+
+\bibitem[LW80]{LW80}
+H.~J.~Landau and H.~Widom.
+\newblock Eigenvalue distribution of time and frequency limiting.
+\newblock \emph{J. Math. Anal. Appl.} \textbf{77} (1980), 469--481.
+
+\bibitem[LSS21]{LSS21}
+H.~Leschke, A.~V.~Sobolev, and W.~Spitzer.
+\newblock Asymptotic growth of the local ground-state entropy of the ideal Fermi gas in a
+constant magnetic field.
+\newblock \emph{Commun. Math. Phys.} \textbf{381} (2021), 673--705.
+
+\bibitem[Sob14]{Sob14}
+A.~V.~Sobolev.
+\newblock On the Schatten--von Neumann properties of some pseudo-differential operators.
+\newblock \emph{J. Funct. Anal.} \textbf{266} (2014), 5886--5911; arXiv:1310.2083.
+
+\bibitem[Wet25]{Wet25}
+O.~L.~Wetzel.
+\newblock \emph{Enhanced Area Laws for Entanglement Entropies Corresponding to Half-Filled Lowest
+Landau Levels}.
+\newblock PhD thesis, Ludwig-Maximilians-Universität München, 2025.
+\end{thebibliography}
+
+\end{document}
