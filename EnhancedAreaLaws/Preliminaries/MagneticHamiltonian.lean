@@ -75,7 +75,8 @@ symmetric gauge are unitarily equivalent.
   integrability is automatic, see `hasWeakMagneticDeriv_iff` and `hasWeakMagneticLaplacian_iff`.
 * In (2.3) the thesis also asks for the existence of the weak derivatives of `u` up to second
   order. They are not part of the definition here; for potentials of class `C¹` they follow from
-  the other conditions by elliptic regularity, which is not formalized.
+  the other conditions by interior elliptic regularity, so that the space (2.3) as printed is the
+  same (`printedMagneticSobolevSpace_eq` in `MagneticSobolevRegularity.lean`).
 * `gaugeUnitary φ` is defined for every function `φ : ℝ × ℝ → ℝ`; it is the identity if `φ` is not
   measurable.
 * The thesis prints (2.5) as `U_φ* H_A U_φ = H_{A + ∇φ}`; the erratum corrects this to

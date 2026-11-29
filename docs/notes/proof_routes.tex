@@ -129,8 +129,8 @@ Place in the thesis & Formal proof & Reason & Printed & Section\\
 \endfoot
 Definition of $P_{B,\Gamma}$ & defined as $V\1_\Gamma V^*$ with $V=U^*$; the kernel (2.26) is
   derived; $P_{B,\R}=1_{\{B\}}(H_B)$ and (2.23) are proved & (f) & yes & \ref{sec:setting}\\
-Domain (2.3) & weak magnetic derivatives; the existence of all weak derivatives up to order two
-  is not required (it follows by elliptic regularity, not formalized) & (a) & no &
+Domain (2.3) & weak magnetic derivatives; the space as printed, with the weak derivatives up to
+  order two, is shown to be the same, by interior elliptic regularity & (f) & yes &
   \ref{sec:setting}\\
 Singular values, $\Sch_p$ & approximation numbers in the proofs; quasi-norms with values in
   $[0,\infty]$; min-max principle by counting; (2.39)--(2.42) also as printed, with
@@ -219,15 +219,16 @@ of Lemma~A.3.2 through the cosine integral. Not formalized at all are the result
 literature (see \cite{Lit}) and Appendix~B.
 
 \paragraph{Remaining places of type (a).}
-Only two places remain at which the printed text could not be followed for lack of theory. The
-first is the clause of the domain (2.3) that the weak derivatives up to the second order exist; it
-needs interior elliptic regularity for the Laplacian, which mathlib's Sobolev spaces make
-accessible (estimated at 1000--1500 lines of Lean). The second is the pair of inequalities (2.44)
-and (2.45) in full generality, which the thesis quotes from [BS87]: Rotfel'd's theorem for (2.44),
+Only one place remains at which the printed text could not be followed for lack of theory: the
+pair of inequalities (2.44) and (2.45) in full generality, which the thesis quotes from [BS87]:
+Rotfel'd's theorem for (2.44),
 through the min-max principle (estimated at 1000--2000 lines), and Horn's inequality for (2.45),
 through antisymmetric tensor powers (estimated at 1500--2500 lines); neither is needed for an
-argument of the thesis. At the other places that used to be of type (a), either the printed
-argument has been formalized in addition, or the formal argument is the simpler one (type (f)):
+argument of the thesis. The clause of the domain (2.3) that the weak derivatives up to the second
+order exist, the other place of this kind, has since been formalized through interior elliptic
+regularity (Section~\ref{sec:setting}). At the other places that used to be of type (a), either the
+printed argument has been formalized in addition, or the formal argument is the simpler one
+(type (f)):
 the printed proof of Lemma~2.1.3 could now be formalized with the partial Fourier transform of the
 project (estimated at 500--800 lines), the printed proofs of Lemma~2.3.3 need only elementary
 calculus (150--300 lines), the expansion in (E18) is combinatorics (150--300 lines), and the
@@ -266,9 +267,21 @@ full spectral theorem is not needed.
 
 The operator $H_A$ of (2.1) is defined on the domain (2.3) through weak magnetic derivatives
 (\lean{magneticHamiltonian} in \lean{Preliminaries/MagneticHamiltonian.lean}); the clause of
-(2.3) that all weak derivatives up to the second order exist is not part of the definition (for
-$C^1$ potentials it follows from the other conditions by elliptic regularity, which is not
-formalized). The gauge transformations (2.4), (2.5) (with the sign corrected in the erratum), the
+(2.3) that all weak derivatives up to the second order exist is not part of the definition. The
+space (2.3) literally as printed is formalized as well (\lean{printedMagneticSobolevSpace}), and
+for every $C^1$ potential it is the same space (\lean{printedMagneticSobolevSpace_eq} in
+\lean{Preliminaries/MagneticSobolevRegularity.lean}). The proof is interior elliptic regularity:
+for $u$ in the domain, $\partial_ju=i((-i\partial_j-A_j)u+A_ju)$ and
+$\Delta u=-(-i\nabla-A)^2u+\sum_j(2iA_j\partial_ju+i(\partial_jA_j)u+A_j^2u)$ are locally square
+integrable; for a smooth cut-off $\chi$, the function $\chi u$ and its Laplacian are square
+integrable, so $\chi u$ lies in the Sobolev space $H^2$ by the Fourier characterization of
+mathlib's Sobolev spaces, and its second derivatives are square integrable
+(\lean{ForMathlib/Analysis/Distribution/LaplacianRegularity.lean}); the second derivatives of $u$
+are glued together from those of $\chi u$ over balls. That weak-derivative identities which hold
+for smooth test functions also hold for test functions of class $C^1$, which the product rule with
+a $C^1$ potential needs, is proved by mollification
+(\lean{ForMathlib/Analysis/Distribution/TestFunctionApprox.lean}). The second derivatives turn out
+to be locally square integrable. The gauge transformations (2.4), (2.5) (with the sign corrected in the erratum), the
 two gauges (2.7), (2.8) and the Poincar\'e lemma (2.6) are formalized there. Proposition 2.1.1 is
 proved with the domains (\lean{Preliminaries/LandauSpectrum.lean}): with the partial Fourier
 transform $F_2$ and the shear $T$ of (2.14), $W:=TF_2$ carries $H_{A_L}$ on (2.3) exactly onto the
@@ -1101,8 +1114,7 @@ but the route above is the simpler one (type (f)); the printed route would need 
 
 \subsection{What is not formalized}\label{sec:audit-not}
 
-From Chapter~2: the clause of the domain (2.3) that the weak derivatives up to the second
-order exist; the triangle inequality for $\| \cdot \|_{\Sch_p}$ with $p \geq 1$,
+From Chapter~2: the triangle inequality for $\| \cdot \|_{\Sch_p}$ with $p \geq 1$,
 $p \notin \{1, 2\}$, which is remarked after (2.43) and not used; the inequalities (2.44) and
 (2.45) in full generality (Section~\ref{R2:triangle}); and the identity
 $\tr(\1_\Lambda 1_{\{B\}}(H_B)\1_\Lambda)=\frac{B}{2\pi}|\Lambda|$ in Remark 2.3.2\,(ii). From

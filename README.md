@@ -23,7 +23,8 @@ and its erratum (2026). The project is built on [mathlib](https://github.com/lea
   well, for `Γ`, and Theorem 3.1.3 is proved a second time along them
   (`EnhancedAreaLaws.szegoAsymptoticsDimensionlessTrace_printedRoute`).
 * Section 2.1 is formalized with the unbounded Landau Hamiltonian: `H_B` on the domain (2.3),
-  gauge transformations, Proposition 2.1.1 with domains (`σ(H_B) = σ_ess(H_B) = {B(2n+1)}`), the
+  which is also formalized literally as printed (with the weak derivatives up to the second
+  order) and shown to be the same space, gauge transformations, Proposition 2.1.1 with domains (`σ(H_B) = σ_ess(H_B) = {B(2n+1)}`), the
   identification (2.23) and `P = 1_{{B}}(H_B)`, and Definition 2.3.1 with the Fermi projection.
 
 Every file compiles without `sorry`, and the theorems depend only on Lean's three standard axioms
@@ -102,9 +103,10 @@ statement is equivalent to the corresponding one above.
 
 | Thesis | Content | Lean | Status |
 |---|---|---|---|
-| §2.1.1–2.1.3 | Landau Hamiltonian, gauges, Proposition 2.1.1 | `Preliminaries/LandauHamiltonian.lean`, `MagneticHamiltonian.lean`, `LandauSpectrum.lean` | `H_A` as an operator on `L²(ℝ²)` with the domain (2.3), through weak magnetic derivatives; gauge transformations (2.4), (2.5) (corrected sign) including domains; Landau and symmetric gauge; the Poincaré lemma (2.6). Proposition 2.1.1 proved with domains: `T F₂ H_{A_L} F₂* T*` is the harmonic oscillator in `y`, so `H_B` is self-adjoint with `σ = σ_ess = {B(2n+1)}` and (2.11), for every `C¹` potential with curl `B`. The clause of (2.3) that the weak derivatives up to second order exist is not part of the definition (it follows by elliptic regularity, not formalized). |
+| §2.1.1–2.1.3 | Landau Hamiltonian, gauges, Proposition 2.1.1 | `Preliminaries/LandauHamiltonian.lean`, `MagneticHamiltonian.lean`, `MagneticSobolevRegularity.lean`, `LandauSpectrum.lean` | `H_A` as an operator on `L²(ℝ²)` with the domain (2.3), through weak magnetic derivatives; gauge transformations (2.4), (2.5) (corrected sign) including domains; Landau and symmetric gauge; the Poincaré lemma (2.6). Proposition 2.1.1 proved with domains: `T F₂ H_{A_L} F₂* T*` is the harmonic oscillator in `y`, so `H_B` is self-adjoint with `σ = σ_ess = {B(2n+1)}` and (2.11), for every `C¹` potential with curl `B`. The domain (2.3) is also formalized literally as printed, with the weak derivatives up to the second order, and shown to be the same space for every `C¹` potential (interior elliptic regularity; the second derivatives are locally square integrable). |
 | — | unbounded operators | `ForMathlib/Analysis/InnerProductSpace/LinearPMap/{Spectrum,Diagonal,FunctionalCalculus}.lean` | resolvent, spectrum, discrete and essential spectrum, unitary conjugation; diagonal operators `∑ λ_n P_n`; the functional calculus of continuous functions vanishing at infinity and the spectral projections of compact, relatively open parts of the spectrum |
 | — | Fourier analysis on `L²`, Hermite functions | `ForMathlib/Analysis/Fourier/{PartialFourier,L2Multiplier}.lean`, `ForMathlib/Analysis/SpecialFunctions/{HermiteFunction,HarmonicOscillator}.lean` | the partial Fourier transform `F₂`; multiplication operators, Fourier multipliers and their kernels, translations, modulations, dilations; the Hermite functions (2.16) as an orthonormal basis of `L²(ℝ)`; the harmonic oscillator, in one variable and in one variable of `ℝ²`, self-adjoint on its weak domain |
+| — | weak derivatives, `H²` regularity | `ForMathlib/Analysis/Distribution/{TestFunctionApprox,LaplacianRegularity}.lean` | weak-derivative identities pass from smooth to `C¹` test functions (mollification); an `L²` function whose Laplacian is in `L²` lies in the Sobolev space `H²`, so its second derivatives are `L²` functions |
 | §2.1.4 | Lemma 2.1.3, Proposition 2.1.2, (2.19)–(2.24), (2.27) | `Preliminaries/LandauLevel.lean`, `LandauProjection.lean`, `LandauLevelSpectral.lean` | proved, with `P_Γ` defined as `V 1_Γ V†`; the kernel formula is proved on `L¹ ∩ L²`; (2.20)–(2.21) and the identification (2.23) `ker (H_{A_L} - B) = range V` are proved, and `P_ℝ = 1_{{B}}(H_{A_L})`, so every `P_Γ` is a sub-projection of `1_{{B}}(H_B)` |
 | §2.2.1–2.2.2 | singular values, compact operators | `ForMathlib/Analysis/Normed/Operator/ApproxNumber.lean`, `ForMathlib/Analysis/InnerProductSpace/{ApproxNumber,SchmidtBasis,Spectrum}.lean`, `Schatten/SingularValueSeq.lean` | proved; the singular values (2.39) as printed, `s_{j+1}(T) = a_j(T)`, and the singular value decomposition (2.40)–(2.42) |
 | — | `h(A)` for compact self-adjoint `A` | `ForMathlib/Analysis/InnerProductSpace/EigenCalculus.lean` | proved: construction, algebra, agreement with mathlib's continuous functional calculus, `h(A)` trace class iff the eigenvalue sum converges, `tr h(A)` = eigenvalue sum |
@@ -166,10 +168,10 @@ The statements of the numbered theorems and lemmas are those of the thesis (with
 of the erratum), and the proofs follow its chain of lemmas. Where the formal proof of a statement
 is not the printed one, the printed computation itself is *not* what has been checked. The note
 [`docs/notes/proof_routes.pdf`](docs/notes/proof_routes.pdf) lists all such places, gives the reason for
-each deviation and writes out the formal proofs in ordinary mathematical language. Only two
-places remain where the printed text could not be followed for lack of theory in mathlib: the
-clause of (2.3) on the weak derivatives, and (2.44), (2.45) in full generality. Elsewhere the
-printed argument is formalized as well, or the formal argument is the simpler one. In short:
+each deviation and writes out the formal proofs in ordinary mathematical language. Only one
+place remains where the printed text could not be followed for lack of theory in mathlib: (2.44),
+(2.45) in full generality. Elsewhere the printed argument is formalized as well, or the formal
+argument is the simpler one. In short:
 
 * **Definitions.** `P_{B,Γ}` is defined as `V 1_Γ V†` with the isometry `V = U†` onto the lowest
   Landau level, and shown to be a sub-projection of the spectral projection `1_{{B}}(H_B)`, with
@@ -179,10 +181,11 @@ printed argument is formalized as well, or the formal argument is the simpler on
 * **Lemma 2.1.3, Proposition 2.1.2.** `V` is defined first and shown to be an isometry with
   Plancherel's theorem in one variable; the printed computation (2.31)–(2.35) is not used. This
   route is simpler; the printed one could now be formalized with the partial Fourier transform.
-* **Domain (2.3).** `H_A` is defined through weak magnetic derivatives; the clause of (2.3) that
-  all weak derivatives up to second order exist is not part of the definition (for `C¹`
-  potentials it follows by elliptic regularity, which is not formalized). With this domain,
-  Proposition 2.1.1 is proved including the domains that the printed proof omits.
+* **Domain (2.3).** `H_A` is defined through weak magnetic derivatives, without the clause of (2.3)
+  that all weak derivatives up to second order exist. The space (2.3) as printed is formalized as
+  well and, for every `C¹` potential, shown to be the same space by interior elliptic regularity
+  (`Preliminaries/MagneticSobolevRegularity.lean`). With this domain, Proposition 2.1.1 is proved
+  including the domains that the printed proof omits.
 * **(2.44), (2.45).** Proved in the cases that are used; the `q`-triangle inequality for two
   arbitrary operators only with the constant `2`.
 * **Lemma 2.3.3, Lemma A.3.2.** Other, simpler elementary arguments (the inequality quoted from

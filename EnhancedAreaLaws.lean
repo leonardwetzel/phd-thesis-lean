@@ -56,6 +56,8 @@ public import EnhancedAreaLaws.FirstMainResult.SobolevApplication
 public import EnhancedAreaLaws.FirstMainResult.TraceClass
 public import EnhancedAreaLaws.FirstMainResult.TraceDefect
 public import EnhancedAreaLaws.FirstMainResult.TraceFormula
+public import EnhancedAreaLaws.ForMathlib.Analysis.Distribution.LaplacianRegularity
+public import EnhancedAreaLaws.ForMathlib.Analysis.Distribution.TestFunctionApprox
 public import EnhancedAreaLaws.ForMathlib.Analysis.Fourier.L2Multiplier
 public import EnhancedAreaLaws.ForMathlib.Analysis.Fourier.PartialFourier
 public import EnhancedAreaLaws.ForMathlib.Analysis.Fourier.PlancherelL1L2
@@ -123,6 +125,7 @@ public import EnhancedAreaLaws.Preliminaries.LandauLevelSpectral
 public import EnhancedAreaLaws.Preliminaries.LandauProjection
 public import EnhancedAreaLaws.Preliminaries.LandauSpectrum
 public import EnhancedAreaLaws.Preliminaries.MagneticHamiltonian
+public import EnhancedAreaLaws.Preliminaries.MagneticSobolevRegularity
 public import EnhancedAreaLaws.Preliminaries.SobolevEmbedding
 public import EnhancedAreaLaws.Preliminaries.SobolevNorms
 public import EnhancedAreaLaws.SecondMainResult.AnomalousEnhancement

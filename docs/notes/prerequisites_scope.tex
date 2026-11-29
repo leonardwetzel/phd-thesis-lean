@@ -217,11 +217,11 @@ that is, roughly the size of the work of the last three days.
 \section*{6. Status (29 November 2026, evening)}
 
 All packages except B4 and the full spectral theorem are implemented, without \lean{sorry}, with
-only Lean's three standard axioms; the full build and mathlib's linters pass (135 modules, about
-57\,000 lines, of which about 22\,000 are new).
+only Lean's three standard axioms; the full build and mathlib's linters pass (138 modules, about
+59\,000 lines, of which about 23\,500 are new).
 
 {\small
-\begin{longtable}{@{}p{0.12\textwidth}p{0.5\textwidth}p{0.3\textwidth}@{}}
+\begin{longtable}{@{}p{0.08\textwidth}p{0.42\textwidth}p{0.42\textwidth}@{}}
 \toprule
 Package & What is proved & File (lines)\\
 \midrule
@@ -253,6 +253,9 @@ C2 & Lemma 4.3.2, (4.103)--(4.122), with (A.4)--(A.6), (A.29) &
 C3 & $S_l$, $K_l$, Lemma 2.2.4, (4.141); Lemma 4.3.3 with $\mathrm{Op}_l$ &
   \lean{FourierMultiplierOperators.lean} (1051), \lean{PseudoDifferentialPrinted.lean} (1233)\\
 C4 & Section 4.4, Steps (ii)--(iv), with $h(A)$ & \lean{ClosingPrinted.lean} (1904)\\
+L5 & the domain (2.3) as printed, with the weak derivatives up to order two; interior elliptic
+  regularity & \lean{MagneticSobolevRegularity.lean} (1101),\newline
+  \lean{TestFunctionApprox.lean} (222), \lean{LaplacianRegularity.lean} (299)\\
 --- & Theorem 3.1.3 along the printed route & \lean{PrintedRoute.lean} (535)\\
 \end{longtable}
 }
@@ -260,9 +263,7 @@ C4 & Section 4.4, Steps (ii)--(iv), with $h(A)$ & \lean{ClosingPrinted.lean} (19
 The printed arguments of Chapter 4 are formalized for the set $\Gamma$ of the thesis; the proofs
 used for the main results stay as they were (they cover all dilates $\beta\Gamma$, which
 Section 4.5 needs). Not done: B4 (the inequalities (2.44), (2.45) in full generality; they remain
-proved in the cases used), the full spectral theorem (not needed), and the clause of (2.3) that
-all weak derivatives up to second order exist (it follows from the other conditions by elliptic
-regularity; Proposition 2.1.1 is proved for the domain defined by the magnetic derivatives). The
+proved in the cases used) and the full spectral theorem (not needed). The
 verification of the printed arguments found five new misprints and one imprecise erratum
 item; they are in the erratum (Section 3, now 63 items).
 
@@ -278,9 +279,9 @@ lines now that $F_2$ exists), Lemma~2.3.3 (no obstacle at all: the third inequal
 [Top01] and proved, type~(d); the printed proofs of the first and the fourth one need only
 elementary calculus, 150--300 lines), Lemma~A.3.2 (the cosine integral, 800--1500 lines, for an
 inequality whose printed constant is wrong), and the expansion into words in (E18) (150--300
-lines). Two places remain of type~(a): the clause of (2.3) that the weak derivatives up to the
-second order exist (interior elliptic regularity, 1000--1500 lines), and (2.44), (2.45) in full
-generality (B4).
+lines). Two places remained of type~(a): the clause of (2.3) that the weak derivatives up to the
+second order exist, which has since been formalized (package L5 above, about 1600 lines with the two
+general files), and (2.44), (2.45) in full generality (B4), which remains.
 
 \section*{7. Deviations of the other types}
 
