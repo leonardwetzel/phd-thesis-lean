@@ -77,7 +77,7 @@ $P_{B,\Gamma}$, Prop.~2.1.2\,(i), $1_{\{B\}}(H_B)$ & $H_B$ as a self-adjoint ope
 Prop.~2.1.1, (2.11) & partial Fourier transform $F_2$, the transformation (2.14), the harmonic
   oscillator and the Hermite basis; domains & F1, H1, H2, L3 & restore\\
 Lemma 2.1.3, (2.28)--(2.35) & $F_2$ as a unitary operator with its integral formula; Fourier
-  inversion in $L^2$ & F1 & restore\\
+  inversion in $L^2$ & F1 & restore; on review: keep the route through $V$ (simpler)\\
 Singular values (2.39)--(2.42) & $|T|$ (available), the non-increasing enumeration of the
   eigenvalues of a positive compact operator, the singular value decomposition & B2 &
   restore; prove $s_j(T)=a_{j-1}(T)$\\
@@ -265,6 +265,22 @@ all weak derivatives up to second order exist (it follows from the other conditi
 regularity; Proposition 2.1.1 is proved for the domain defined by the magnetic derivatives). The
 verification of the printed arguments found five new misprints and one imprecise erratum
 item; they are in the erratum (Section 3, now 63 items).
+
+\subsection*{Review of the places of type (a)}
+
+After the packages above, the overview of \lean{docs/notes/proof\_routes.pdf} was revised: a place
+counts as type~(a) only if the printed argument still cannot be formalized for lack of theory;
+where the formal route is the simpler one, it is listed as type~(f), ``a simpler argument'', and
+kept for the condensed version. Of the fifteen rows that were of type~(a), ten have the printed
+argument formalized in addition. Four are of type~(f) or another type: the printed proof of
+Lemma~2.1.3 (the route through $V$ is simpler; the printed one would cost an estimated 500--800
+lines now that $F_2$ exists), Lemma~2.3.3 (no obstacle at all: the third inequality is quoted from
+[Top01] and proved, type~(d); the printed proofs of the first and the fourth one need only
+elementary calculus, 150--300 lines), Lemma~A.3.2 (the cosine integral, 800--1500 lines, for an
+inequality whose printed constant is wrong), and the expansion into words in (E18) (150--300
+lines). Two places remain of type~(a): the clause of (2.3) that the weak derivatives up to the
+second order exist (interior elliptic regularity, 1000--1500 lines), and (2.44), (2.45) in full
+generality (B4).
 
 \section*{7. Deviations of the other types}
 

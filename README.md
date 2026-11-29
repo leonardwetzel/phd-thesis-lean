@@ -166,7 +166,10 @@ The statements of the numbered theorems and lemmas are those of the thesis (with
 of the erratum), and the proofs follow its chain of lemmas. Where the formal proof of a statement
 is not the printed one, the printed computation itself is *not* what has been checked. The note
 [`docs/notes/proof_routes.pdf`](docs/notes/proof_routes.pdf) lists all such places, gives the reason for
-each deviation and writes out the formal proofs in ordinary mathematical language. In short:
+each deviation and writes out the formal proofs in ordinary mathematical language. Only two
+places remain where the printed text could not be followed for lack of theory in mathlib: the
+clause of (2.3) on the weak derivatives, and (2.44), (2.45) in full generality. Elsewhere the
+printed argument is formalized as well, or the formal argument is the simpler one. In short:
 
 * **Definitions.** `P_{B,Γ}` is defined as `V 1_Γ V†` with the isometry `V = U†` onto the lowest
   Landau level, and shown to be a sub-projection of the spectral projection `1_{{B}}(H_B)`, with
@@ -174,15 +177,16 @@ each deviation and writes out the formal proofs in ordinary mathematical languag
   of `h` over the eigenvalues of `A` with multiplicity. The singular values (2.39) and the
   operators `h(A)` as printed are also defined, and shown to give the same numbers.
 * **Lemma 2.1.3, Proposition 2.1.2.** `V` is defined first and shown to be an isometry with
-  Plancherel's theorem in one variable; the printed computation (2.31)–(2.35) is not used.
+  Plancherel's theorem in one variable; the printed computation (2.31)–(2.35) is not used. This
+  route is simpler; the printed one could now be formalized with the partial Fourier transform.
 * **Domain (2.3).** `H_A` is defined through weak magnetic derivatives; the clause of (2.3) that
   all weak derivatives up to second order exist is not part of the definition (for `C¹`
   potentials it follows by elliptic regularity, which is not formalized). With this domain,
   Proposition 2.1.1 is proved including the domains that the printed proof omits.
 * **(2.44), (2.45).** Proved in the cases that are used; the `q`-triangle inequality for two
   arbitrary operators only with the constant `2`.
-* **Lemma 2.3.3, Lemma A.3.2.** Other elementary arguments (the inequality quoted from [Top01] is
-  proved; no cosine integral).
+* **Lemma 2.3.3, Lemma A.3.2.** Other, simpler elementary arguments (the inequality quoted from
+  [Top01] is proved; no cosine integral).
 * **Lemma 1 of the erratum for `p = 1`.** `tr (T_l - T_l²) ≤ C l` is proved by computing
   `tr T_l - ‖T_l‖₂²` (`FirstMainResult/TraceDefect.lean`), without the bound of Leschke, Sobolev
   and Spitzer. Hence Theorem 4.2.1 depends only on the asymptotics of Landau and Widom, and

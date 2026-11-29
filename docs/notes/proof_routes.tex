@@ -47,7 +47,7 @@
 
 \title{Where the formal proofs differ from the printed ones}
 \author{Notes on the Lean formalization of the thesis \cite{Wet25}}
-\date{28 November 2026}
+\date{29 November 2026}
 
 \begin{document}
 \maketitle
@@ -84,7 +84,10 @@ The reasons given in the individual sections fall into a few groups.
   several integral operators written as iterated integrals over the diagonal, changes of
   variables in such integrals, and their asymptotic evaluation are expensive. Where a statement
   could be reached by estimates in trace norm instead of the evaluation of an integral, the
-  formal proof takes that way.
+  formal proof takes that way. The general theory that the printed arguments need has since been
+  built as well (see the note \emph{Restoring the printed arguments}); at most places that were
+  of this type the printed argument is now formalized in addition, and the table below gives the
+  reason for which the route of the main proof differs today.
 \item \emph{Explicit bounds instead of asymptotic statements.} A formal proof cannot leave
   uniformity implicit. Where the thesis obtains a bound ``for all $l \geq 2$'' from an asymptotic
   statement for $l \to \infty$, a formal proof needs a separate argument for bounded $l$; it is
@@ -99,6 +102,10 @@ The reasons given in the individual sections fall into a few groups.
   assistance, file by file, against statements that had been fixed beforehand. This favours
   self-contained elementary estimates over long chains of integral identities, and it explains
   why numerical constants almost never agree with the printed ones.
+\item \emph{A simpler argument.} The formal argument is shorter, or needs less theory, than the
+  printed one, at least in the formal setting, while the printed argument could also be
+  formalized with the tools that the project now has. These places are candidates for the
+  condensed version of the thesis.
 \end{enumerate}
 In none of these cases does the deviation indicate a defect of the printed proof, unless this
 is said explicitly. Conversely, a printed computation that is replaced by another argument has
@@ -107,67 +114,72 @@ are.
 
 \paragraph{Overview.}
 The table lists all places where the formal proof is not the printed one. ``Reason'' refers to
-the groups (a)--(e) above; the last column gives the section of this note with the details.
+the groups (a)--(f) above. ``Printed'' says whether the printed argument has been formalized as
+well: ``yes'', ``partly'', ``no'', or ``$\Gamma$'' if it has been formalized for the set $\Gamma$
+of the thesis while the main proof treats all dilates $\beta\Gamma$. The last column gives the
+section of this note with the details.
 
 {\small
-\begin{longtable}{@{}p{0.23\textwidth}p{0.50\textwidth}p{0.08\textwidth}p{0.10\textwidth}@{}}
+\begin{longtable}{@{}p{0.19\textwidth}p{0.43\textwidth}p{0.07\textwidth}p{0.075\textwidth}p{0.12\textwidth}@{}}
 \toprule
-Place in the thesis & Formal proof & Reason & Section\\
+Place in the thesis & Formal proof & Reason & Printed & Section\\
 \midrule
 \endhead
 \bottomrule
 \endfoot
 Definition of $P_{B,\Gamma}$ & defined as $V\1_\Gamma V^*$ with $V=U^*$; the kernel (2.26) is
-  derived; $P_{B,\R}=1_{\{B\}}(H_B)$ and (2.23) are proved separately & (a) & \ref{sec:setting}\\
+  derived; $P_{B,\R}=1_{\{B\}}(H_B)$ and (2.23) are proved & (f) & yes & \ref{sec:setting}\\
 Domain (2.3) & weak magnetic derivatives; the existence of all weak derivatives up to order two
-  is not required (it follows by elliptic regularity, not formalized) & (a) & \ref{sec:setting}\\
+  is not required (it follows by elliptic regularity, not formalized) & (a) & no &
+  \ref{sec:setting}\\
 Singular values, $\Sch_p$ & approximation numbers in the proofs; quasi-norms with values in
   $[0,\infty]$; min-max principle by counting; (2.39)--(2.42) also as printed, with
-  $s_{j+1}=a_j$ & (a) & \ref{sec:setting-schatten}, \ref{sec:audit-schatten}\\
+  $s_{j+1}=a_j$ & (f) & yes & \ref{sec:setting-schatten}, \ref{sec:audit-schatten}\\
 $\tr h(A)$ & in the proofs the sum of $h$ over the eigenvalues of $A$ with multiplicity; the
   operator $h(A)$ is constructed, $\tr h(A)$ is this sum, and the main theorems are also stated
-  and proved as printed & (a) & \ref{sec:setting-trace}, \ref{R2:trace}\\
-Lemma 2.1.3, Prop.\ 2.1.2 & $V$ first; isometry by Plancherel in one variable and Tonelli &
-  (a) & \ref{sec:audit-lll}\\
+  and proved as printed & (f) & yes & \ref{sec:setting-trace}, \ref{R2:trace}\\
+Lemma 2.1.3, Prop.\ 2.1.2 & $V$ first; isometry by Plancherel in one variable and Tonelli;
+  Prop.\ 2.1.2\,(i) through the self-adjoint $H_B$ & (f) & partly & \ref{sec:audit-lll}\\
 (2.44), (2.45) & proved in the cases used; for two arbitrary operators with the constant $2$ &
-  (a), (c) & \ref{R2:triangle}\\
+  (a), (c) & partly & \ref{R2:triangle}\\
 Lemma 2.2.4, Step (ii) of Thm.\ 4.3.1 & $XX^*=(2\pi)^{-1}EE^*$ by Parseval's identity for two
-  explicit functions; Lemma 2.2.4 and (4.141) also as printed & (a) & \ref{R3:sec224}\\
+  explicit functions; Lemma 2.2.4 and (4.141) also as printed & (f) & yes & \ref{R3:sec224}\\
 Lemma 2.3.3 & the inequality quoted from [Top01] is proved; one convexity argument for the third
-  and fourth inequality & (a) & \ref{sec:audit-entropy}\\
+  and fourth inequality; the first from $\log s\leq s-1$ & (d), (f) & partly &
+  \ref{sec:audit-entropy}\\
 Lemma A.3.2 & harmonic numbers and the integral of $\sin^2$ over a period instead of the cosine
-  integral & (a) & \ref{sec:audit-A32}\\
+  integral & (f) & no & \ref{sec:audit-A32}\\
 Lemma 1 of the erratum & for $p=1$: $\tr T_l-\|T_l\|_{\Sch_2}^2$ computed from the kernel,
-  without [LSS21]; step (E7) by a factorization & (d) & \ref{R2:defect}\\
+  without [LSS21]; step (E7) by a factorization & (d) & partly & \ref{R2:defect}\\
 Lemma 4.2.2, (4.26)--(4.40) & one sum over blocks instead of a double sum over pairs; distance
-  bounds instead of the integrals (4.29), (4.35), (4.39); for $\Gamma$ also as printed & (a), (e) &
+  bounds instead of the integrals (4.29), (4.35), (4.39) & (e) & $\Gamma$ &
   \ref{R1:sec:offdiag}\\
 Def.\ 4.2.5, 4.2.9, Rem.\ 4.2.10 & $S_l$ and $K_l$ through the cut-offs $S_l\1_I$, $K_l\1_I$; the
-  operators themselves also as printed & (a) & \ref{R1:sec:cutoffs}\\
+  operators themselves also as printed & (f) & yes & \ref{R1:sec:cutoffs}\\
 Lemma 4.2.7 & as printed, with (E16)--(E19); the trace formulas behind (4.52) proved in general;
   (E18) by induction instead of the expansion into words; an earlier proof by block comparison is
-  also formalized & (a) & \ref{R1:sec:427}\\
-(4.45), (4.92) & Hilbert--Schmidt bounds for the kernels, for all $l\geq2$ & (b), (d) &
+  also formalized & (f) & partly & \ref{R1:sec:427}\\
+(4.45), (4.92) & Hilbert--Schmidt bounds for the kernels, for all $l\geq2$ & (b), (d) & no &
   \ref{R1:sec:445}\\
 Lemma 4.3.2, (4.104)--(4.121) & unscaled variables; Gaussian weights per block; pointwise bounds
-  instead of (4.117)--(4.119) and (A.29); for $\Gamma$ also as printed & (a), (e) &
-  \ref{R3:sec432}\\
+  instead of (4.117)--(4.119) and (A.29) & (e) & $\Gamma$ & \ref{R3:sec432}\\
 Lemma 4.3.3 & [Sob14, Thm.\ 4.6] stated for $d=1$ and product symbols; identities between kernels
-  instead of identities between pseudo-differential operators; also as printed, with $\mathrm{Op}_l$
-  & (a) & \ref{R3:sec433}\\
+  instead of identities between pseudo-differential operators; also as printed, with
+  $\mathrm{Op}_l$ & (f) & yes & \ref{R3:sec433}\\
 Thm.\ 4.3.1 for $\beta\Gamma$ & lattice sums reduced to $\Z$ by counting; for $\beta<\tfrac12$ and
-  $2\leq l<1/\beta$ a bound from Lemma~1 of the erratum & (b), (e) & \ref{R3:sec431}\\
+  $2\leq l<1/\beta$ a bound from Lemma~1 of the erratum & (b), (e) & $\Gamma$ &
+  \ref{R3:sec431}\\
 Section 4.4, Steps (ii)--(iv) & one weighted polynomial approximation for Steps (ii), (iii);
-  the functions of Step (iv) are constructed; also as printed, with the operators $h(A)$ & (a), (e)
-  & \ref{R2:closing}\\
+  the functions of Step (iv) are constructed; also as printed, with the operators $h(A)$ & (e) &
+  yes & \ref{R2:closing}\\
 (5.2), case $\alpha=0$ & corrected identity with the bound for $\tr(T_l-T_l^2)$ proved directly;
-  Lemmas 5.1.1, 5.2.1 for $0\leq\alpha\leq1$ & (d) & \ref{sec:r4-reduction}\\
-Lemma 5.2.1, far pairs & as printed, with the cases left to the reader carried out & (b) &
+  Lemmas 5.1.1, 5.2.1 for $0\leq\alpha\leq1$ & (d) & -- & \ref{sec:r4-reduction}\\
+Lemma 5.2.1, far pairs & as printed, with the cases left to the reader carried out & (b) & yes &
   \ref{sec:r4-far}\\
 Lemma 5.2.1, (5.39)--(5.49) & for $\alpha\geq\tfrac12$ the bound $Cl^2$ by a telescoping
-  argument; (5.44) and (5.49) are not formalized & (c) & \ref{sec:r4-diag}\\
+  argument; (5.44) and (5.49) are not formalized & (c) & no & \ref{sec:r4-diag}\\
 Lemma 5.2.1, (5.50)--(5.65) & large indices bounded by a constant; telescoping instead of
-  (5.61); the second case before (5.55) carried out & (c) & \ref{sec:r4-near}\\
+  (5.61); the second case before (5.55) carried out & (c) & partly & \ref{sec:r4-near}\\
 \end{longtable}
 }
 
@@ -185,15 +197,42 @@ Section~4.4 with the operators $h(A)$ (\lean{FirstMainResult/ClosingPrinted.lean
 \lean{szegoAsymptoticsDimensionlessTrace_printedRoute} (\lean{FirstMainResult/PrintedRoute.lean})
 proves Theorem~3.1.3, in its printed form, through these printed arguments. The sections below
 describe in each case the printed argument, the formal proof used for the main results, and the
-formalized printed argument; the misprints found on the way are in the erratum.
+formalized printed argument; the misprints found on the way are in the erratum. In Chapter~2 the
+following are formalized as printed as well: the singular values (2.39)--(2.42)
+(\lean{ForMathlib/Analysis/InnerProductSpace/Schatten/SingularValueSeq.lean}); the operators $h(A)$
+and $\tr h(A)$ (\lean{ForMathlib/Analysis/InnerProductSpace/EigenCalculus.lean}), with which the
+main theorems are also stated and proved literally as printed
+(\lean{MainResults/PrintedStatements.lean}); and the self-adjoint Landau Hamiltonian with
+Proposition~2.1.1, the identification (2.23), $P_{B,\R}=1_{\{B\}}(H_B)$, Definition~2.3.1 and
+Remark~2.3.2\,(i) (\lean{Preliminaries/MagneticHamiltonian.lean}, \lean{LandauSpectrum.lean},
+\lean{LandauLevelSpectral.lean}).
 
 \paragraph{Printed computations which the formalization does not cover.}
 The following parts of the printed text have not been verified by Lean, although the statements
 which they serve have been: the proof of Lemma~2.1.3 in the form (2.31)--(2.35); the inequalities
-(2.44) and (2.45) in full generality; the estimates (4.45), (4.92) from the trace asymptotics; the
+(2.44) and (2.45) in full generality (all their applications are verified, those of (2.44) in four
+places with a weaker constant); the proofs (2.73)--(2.74) and (2.78)--(2.82) of the first and the
+fourth inequality of Lemma~2.3.3; the step (E7) in the proof of Lemma~1 of the erratum; the
+expansion into words in (E17), (E18); the estimates (4.45), (4.92) from the trace asymptotics; the
 sharper bounds (5.44), (5.49) and (5.52), (5.53) and the integral comparison (5.61); and the proof
 of Lemma~A.3.2 through the cosine integral. Not formalized at all are the results quoted from the
 literature (see \cite{Lit}) and Appendix~B.
+
+\paragraph{Remaining places of type (a).}
+Only two places remain at which the printed text could not be followed for lack of theory. The
+first is the clause of the domain (2.3) that the weak derivatives up to the second order exist; it
+needs interior elliptic regularity for the Laplacian, which mathlib's Sobolev spaces make
+accessible (estimated at 1000--1500 lines of Lean). The second is the pair of inequalities (2.44)
+and (2.45) in full generality, which the thesis quotes from [BS87]: Rotfel'd's theorem for (2.44),
+through the min-max principle (estimated at 1000--2000 lines), and Horn's inequality for (2.45),
+through antisymmetric tensor powers (estimated at 1500--2500 lines); neither is needed for an
+argument of the thesis. At the other places that used to be of type (a), either the printed
+argument has been formalized in addition, or the formal argument is the simpler one (type (f)):
+the printed proof of Lemma~2.1.3 could now be formalized with the partial Fourier transform of the
+project (estimated at 500--800 lines), the printed proofs of Lemma~2.3.3 need only elementary
+calculus (150--300 lines), the expansion in (E18) is combinatorics (150--300 lines), and the
+printed proof of Lemma~A.3.2 would need the cosine integral (800--1500 lines) for an inequality
+whose printed constant is wrong.
 
 %==================================================================================================
 \section{The formal setting}\label{sec:setting}
@@ -478,8 +517,10 @@ convention; for the functions that occur the integrand is integrable
 $\sum_\mu \dim \ker (Q - \mu) \cdot \max \{h_\gamma(\mu), 0\} \in [0, \infty]$
 (\lean{operatorEntropy}), and the entanglement entropy $S_\gamma(P, \Lambda)$ of (2.67) is the
 entropy of $\1_\Lambda P \1_\Lambda$ (\lean{entanglementEntropy}), for any operator $P$ on $L^2$ and any
-measurable set $\Lambda$. The definition (2.66), which involves a spectral projection of $H_B$,
-and Remark 2.3.2 are not formalized.
+measurable set $\Lambda$. The definition (2.66) with the Fermi projection
+$1_{]-\infty,E_F[}(H_B)$ of the self-adjoint Landau Hamiltonian, and Remark 2.3.2\,(i), that is,
+(2.68) and (2.69), are formalized in \lean{Preliminaries/LandauLevelSpectral.lean}
+(\lean{groundStateEntanglementEntropy}).
 
 \subsection{The four statements}
 
@@ -690,14 +731,20 @@ operator with kernel (2.26)'' has a direct meaning only on a dense subspace. A f
 of the printed route would need a partial Fourier transform on $L^2(\R^2)$ as a unitary
 operator together with its integral formula on a dense subspace, the extension of $U$ by
 continuity, and an $L^2$ version of the inversion step. mathlib has the Fourier transform on
-$L^2(\R^d)$, but no partial Fourier transform. The operator $V = U^*$, in contrast, is given by
+$L^2(\R^d)$, but no partial Fourier transform; the project now has one
+(\lean{ForMathlib/Analysis/Fourier/PartialFourier.lean}), so that the printed route could be
+formalized (estimated at 500--800 lines), but the route through $V$ remains the simpler one, and
+the deviation is now of type (f). The operator $V = U^*$, in contrast, is given by
 an absolutely convergent integral for every $g \in L^2(\R)$, its isometry property needs only
 Plancherel's theorem in one variable and Tonelli's theorem, and $U U^* = \mathrm{id}$ and the
 projection property then come for free. For the same reason $P_\Gamma$ is defined as
 $V \1_\Gamma V^*$ and the kernel is derived, instead of the other way round. With this definition
 the range of $P_\Gamma$ is the space $V_\Gamma = \{ V \1_\Gamma g \}$ of (2.25) by construction; this is
 not stated as a separate theorem. Part (i) of Proposition 2.1.2, $V L^2(\R) = \ker(H_{A_L} - B)$,
-is not formalized.
+is proved with the self-adjoint Landau Hamiltonian
+(\lean{eigenspace_magneticHamiltonian_landauGauge_eq_range_lllIsometry}), and so is
+$P_{B,\R}=1_{\{B\}}(H_B)$ (\lean{lllProjection_univ_eq_spectralProjection}), both in
+\lean{Preliminaries/LandauLevelSpectral.lean}.
 
 \subsection{Sections 2.2.1--2.2.3: singular values, Schatten classes, the trace}
 \label{sec:audit-schatten}
@@ -825,11 +872,14 @@ theorems \lean{two_mul_eigenvalueSum_le_operatorEntropy_two}, \lean{operatorEntr
   \lean{entropyFun_one_le_four_mul_sqrt}).
 \end{enumerate}
 
-\paragraph{Reason for the deviation.} There is no obstacle to the printed arguments. Topsøe's
-inequality is not in mathlib, so it had to be proved; the argument for it, isolated as one
+\paragraph{Reason for the deviation.} There is no obstacle to the printed arguments; the
+deviation is not of type (a). Topsøe's inequality, which the thesis quotes, is not in mathlib, so
+it had to be proved (type (d)); the argument for it, isolated as one
 lemma on functions that are concave near the endpoints and convex around $\frac12$, also gives
 the fourth inequality, with the optimal constant, and was used for it. For the first inequality
-the bound $\log s \leq s - 1$ is one line. The trace inequalities (2.71) are not used in the
+the bound $\log s \leq s - 1$ is one line (type (f)). The printed proofs of the first and the
+fourth inequality, (2.73)--(2.74) and (2.78)--(2.82), use only elementary calculus; they could be
+formalized in about 150--300 lines, but they are not formalized. The trace inequalities (2.71) are not used in the
 proofs of the main theorems; of the pointwise bounds only the fourth is, in
 Remark 3.1.2 (iii).
 
@@ -1045,15 +1095,18 @@ $|\mathrm{Ci}(x)| \leq \frac12$ for $x \geq 1$, a numerical bound for Euler's co
 (A.58), and the Fourier computation (A.55) with its exchanges of integrals. The route above uses
 only the integral of $\sin^2$ over a period and the comparison of harmonic numbers with the
 logarithm, which mathlib provides. It also gives the upper bound, which shows that the
-constant cannot be $\frac14$.
+constant cannot be $\frac14$. The deviation was caused by the missing cosine integral (type (a)),
+but the route above is the simpler one (type (f)); the printed route would need an estimated
+800--1500 lines.
 
 \subsection{What is not formalized}\label{sec:audit-not}
 
-From Chapter~2: the self-adjoint Landau Hamiltonian, the gauge covariance (2.5) and the
-unitary equivalence of the gauges, Proposition 2.1.1 with its proof (2.12)--(2.18), and the
-identification (2.23) of the range of $U^*$ with $\ker(H_{A_L} - B)$; the triangle inequality
-for $\| \cdot \|_{\Sch_p}$ with $p \geq 1$, $p \notin \{1, 2\}$; the definition (2.66) and
-Remark 2.3.2. From Chapter~3: Remark 3.1.2 (ii), that is, the equivalent form (3.5) of the
+From Chapter~2: the clause of the domain (2.3) that the weak derivatives up to the second
+order exist; the triangle inequality for $\| \cdot \|_{\Sch_p}$ with $p \geq 1$,
+$p \notin \{1, 2\}$, which is remarked after (2.43) and not used; the inequalities (2.44) and
+(2.45) in full generality (Section~\ref{R2:triangle}); and the identity
+$\tr(\1_\Lambda 1_{\{B\}}(H_B)\1_\Lambda)=\frac{B}{2\pi}|\Lambda|$ in Remark 2.3.2\,(ii). From
+Chapter~3: Remark 3.1.2 (ii), that is, the equivalent form (3.5) of the
 asymptotics; the value $I(h_\gamma) = (1 + \gamma) / (6 \gamma)$; Remark 3.2.3 (iii), that is,
 the consequence (3.17) of Theorem 3.2.2 and Lemma 2.3.3 for the $2$-R\'enyi entropy (both
 ingredients are proved, the combination is not stated). Appendix~B is not formalized.
@@ -1531,7 +1584,9 @@ such a structure, it is applied a bounded number of times, and the factor $2$ is
 the constants. The inequality (2.45) occurs only in the two cases above. Form (c) costs a few
 lines, since it is a direct consequence of the definition of the singular values as
 approximation numbers. The statements (2.44) and (2.45) themselves, in the generality in which
-they are printed, have therefore not been verified.
+they are printed, have therefore not been verified. This is one of the two remaining places of
+type (a); the general inequalities would need an estimated 1000--2000 lines for (2.44) and
+1500--2500 lines for (2.45).
 
 % ---------------------------------------------------------------------------------------------
 \subsection{Section 4.4: from polynomials to all test functions}
@@ -2267,7 +2322,7 @@ makes the last sentence of the erratum's proof of (4.50$'$) precise.
 \begin{itemize}[nosep]
   \item The trace formulas of Step~1, used tacitly in (4.52) and (4.64), are proved in general.
   \item In (E17)/(E18) the expansion into words is replaced by an induction with the same
-    constant $2^J-1$.
+    constant $2^J-1$ (type (f); the expansion would need about 150--300 lines).
   \item In (4.57) the supremum over $z_j$ is replaced by the uniform bound
     $(1+|z|)e^{-(x-z)^2/4}\leq C_\beta$ for $x\in[0,\beta]$, $z\in\R$
     (\lean{exists_forall_one_add_abs_mul_exp_le}).
