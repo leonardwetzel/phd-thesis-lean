@@ -7,8 +7,8 @@ module
 
 public import Mathlib
 public import EnhancedAreaLaws.Auxiliary.KernelDifference
-public import ForMathlib.Analysis.InnerProductSpace.Schatten.Isometry
-public import ForMathlib.Analysis.InnerProductSpace.Schatten.QuasiTriangle
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.Isometry
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.QuasiTriangle
 public import EnhancedAreaLaws.Literature.Sobolev
 
 /-!

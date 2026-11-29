@@ -7,8 +7,8 @@ module
 
 public import Mathlib
 public import EnhancedAreaLaws.Preliminaries.MagneticHamiltonian
-public import ForMathlib.Analysis.Fourier.PartialFourier
-public import ForMathlib.Analysis.SpecialFunctions.HarmonicOscillator
+public import EnhancedAreaLaws.ForMathlib.Analysis.Fourier.PartialFourier
+public import EnhancedAreaLaws.ForMathlib.Analysis.SpecialFunctions.HarmonicOscillator
 
 /-!
 # The spectrum of the Landau Hamiltonian (thesis, Proposition 2.1.1)

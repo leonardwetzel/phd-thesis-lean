@@ -6,9 +6,9 @@ Authors: Leonard Wetzel
 module
 
 public import Mathlib
-public import ForMathlib.Analysis.InnerProductSpace.EigenvalueSumComp
-public import ForMathlib.Analysis.InnerProductSpace.Schatten.Isometry
-public import ForMathlib.MeasureTheory.Function.LpSpace.SmulComp
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.EigenvalueSumComp
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.Isometry
+public import EnhancedAreaLaws.ForMathlib.MeasureTheory.Function.LpSpace.SmulComp
 public import EnhancedAreaLaws.MainResults.Statements
 
 /-!
@@ -32,7 +32,7 @@ equivalent to the corresponding operators for the field strength `1`, the set
 The weighted composition operators `MeasureTheory.Lp.smulCompₗᵢ` and the dilations
 `MeasureTheory.Lp.dilation₁ hr` on `L²(ℝ)` and `MeasureTheory.Lp.dilation₂ hr` on `L²(ℝ²)`, with
 their action on indicator operators, are in
-`ForMathlib/MeasureTheory/Function/LpSpace/SmulComp.lean`.
+`EnhancedAreaLaws/ForMathlib/MeasureTheory/Function/LpSpace/SmulComp.lean`.
 
 ## Main statements
 

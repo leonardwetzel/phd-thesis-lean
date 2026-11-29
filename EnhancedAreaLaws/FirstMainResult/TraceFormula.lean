@@ -9,7 +9,7 @@ public import Mathlib
 public import EnhancedAreaLaws.FirstMainResult.Compactness
 public import EnhancedAreaLaws.FirstMainResult.HalfFilling
 public import EnhancedAreaLaws.FirstMainResult.Kernel
-public import ForMathlib.Analysis.InnerProductSpace.EigenvalueSumReal
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.EigenvalueSumReal
 
 /-!
 # The trace of `1_Λ P_Γ 1_Λ` (thesis, equations (4.176) and (4.177))

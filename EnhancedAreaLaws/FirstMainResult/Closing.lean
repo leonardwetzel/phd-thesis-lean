@@ -11,7 +11,7 @@ public import EnhancedAreaLaws.FirstMainResult.Compactness
 public import EnhancedAreaLaws.FirstMainResult.KeyTheorems
 public import EnhancedAreaLaws.FirstMainResult.PolynomialStep
 public import EnhancedAreaLaws.FirstMainResult.ProjectionDefect
-public import ForMathlib.Analysis.InnerProductSpace.EigenvalueSumReal
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.EigenvalueSumReal
 
 /-!
 # Closing the asymptotics (thesis, Section 4.4)

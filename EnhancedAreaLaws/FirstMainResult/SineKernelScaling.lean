@@ -8,8 +8,8 @@ module
 public import Mathlib
 public import EnhancedAreaLaws.FirstMainResult.BandIntervals
 public import EnhancedAreaLaws.FirstMainResult.Scaling
-public import ForMathlib.Analysis.InnerProductSpace.EigenvalueSumComp
-public import ForMathlib.Analysis.InnerProductSpace.Schatten.IntegralOperatorComp
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.EigenvalueSumComp
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.IntegralOperatorComp
 public import EnhancedAreaLaws.Literature.LandauWidom
 public import EnhancedAreaLaws.MainResults.EnhancedAreaLaw
 

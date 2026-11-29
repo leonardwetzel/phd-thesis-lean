@@ -6,7 +6,7 @@ Authors: Leonard Wetzel
 module
 
 public import Mathlib
-public import ForMathlib.Analysis.Fourier.L2Multiplier
+public import EnhancedAreaLaws.ForMathlib.Analysis.Fourier.L2Multiplier
 public import EnhancedAreaLaws.FirstMainResult.SobolevApplication
 
 /-!

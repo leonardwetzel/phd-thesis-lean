@@ -7,7 +7,7 @@ module
 
 public import Mathlib
 public import EnhancedAreaLaws.FirstMainResult.Reduction
-public import ForMathlib.Analysis.InnerProductSpace.Schatten.OrthogonalSum
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.OrthogonalSum
 public import EnhancedAreaLaws.MainResults.EnhancedAreaLaw
 
 /-!

@@ -6,9 +6,9 @@ Authors: Leonard Wetzel
 module
 
 public import Mathlib
-public import ForMathlib.Analysis.InnerProductSpace.Schatten.IntegralOperator
-public import ForMathlib.Analysis.InnerProductSpace.Schatten.Isometry
-public import ForMathlib.MeasureTheory.Function.LpSpace.IndicatorCLM
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.IntegralOperator
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.Isometry
+public import EnhancedAreaLaws.ForMathlib.MeasureTheory.Function.LpSpace.IndicatorCLM
 public import EnhancedAreaLaws.Literature.BirmanSolomyak
 
 /-!

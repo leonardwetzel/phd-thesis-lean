@@ -6,7 +6,7 @@ Authors: Leonard Wetzel
 module
 
 public import EnhancedAreaLaws.Auxiliary.SmoothedIndicatorSums
-public import ForMathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
+public import EnhancedAreaLaws.ForMathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
 
 /-!
 # Derivative bounds for the kernel `g_l`

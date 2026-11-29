@@ -6,8 +6,8 @@ Authors: Leonard Wetzel
 module
 
 public import Mathlib
-public import ForMathlib.Analysis.InnerProductSpace.EigenvalueSum
-public import ForMathlib.Analysis.InnerProductSpace.Schatten.IntegralOperator
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.EigenvalueSum
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.IntegralOperator
 public import EnhancedAreaLaws.MainResults.TestFunctions
 
 /-!

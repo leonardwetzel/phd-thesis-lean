@@ -6,8 +6,8 @@ Authors: Leonard Wetzel
 module
 
 public import Mathlib
-public import ForMathlib.Analysis.InnerProductSpace.EigenvalueSumComp
-public import ForMathlib.Analysis.InnerProductSpace.Schatten.Defect
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.EigenvalueSumComp
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.Defect
 public import EnhancedAreaLaws.MainResults.Statements
 
 /-!

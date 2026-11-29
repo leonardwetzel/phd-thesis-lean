@@ -7,7 +7,7 @@ module
 
 public import Mathlib
 public import EnhancedAreaLaws.FirstMainResult.ProjectionDefect
-public import ForMathlib.Analysis.InnerProductSpace.Schatten.Positive
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.Positive
 
 /-!
 # Reduction to an operator on `L²(ℝ)` for the second main result (thesis, equation (5.2))

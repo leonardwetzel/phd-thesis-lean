@@ -7,7 +7,7 @@ module
 
 public import Mathlib
 public import EnhancedAreaLaws.MainResults.Statements
-public import ForMathlib.Analysis.InnerProductSpace.EigenvalueSumReal
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.EigenvalueSumReal
 public import EnhancedAreaLaws.Preliminaries.EntanglementEntropy
 
 /-!

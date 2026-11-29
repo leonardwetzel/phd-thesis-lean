@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Analysis.Fourier.LpSpace
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
-public import ForMathlib.Analysis.Fourier.PlancherelL1L2
+public import EnhancedAreaLaws.ForMathlib.Analysis.Fourier.PlancherelL1L2
 
 import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
 
@@ -55,7 +55,7 @@ linear isometry from `L²(ℝ)` to `L²(ℝ²)`, we compute its adjoint, and we 
   `EnhancedAreaLaws.integral_landauWave_mul_eq_fourier`, and the latter function is in `L¹ ∩ L²`.
   Plancherel's theorem on `L¹ ∩ L²` and Tonelli's theorem then give `‖V g‖ = ‖g‖`.
 * Plancherel's theorem on `L¹ ∩ L²` is proved in
-  `ForMathlib/Analysis/Fourier/PlancherelL1L2.lean`.
+  `EnhancedAreaLaws/ForMathlib/Analysis/Fourier/PlancherelL1L2.lean`.
 * The thesis defines `U` by `(U φ) (k) = ∫ ψ_k (x) φ (x) dx` in (2.28), it states
   `(U* g) (x) = ∫ conj (ψ_k (x)) g (k) dk` in (2.29), and it states (2.24) for the integral
   `∫ conj (ψ_k (x)) ψ_k (y) dk`. With the functions `ψ_k` of (2.22), however, the space (2.23) is

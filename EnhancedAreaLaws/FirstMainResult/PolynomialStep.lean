@@ -7,7 +7,7 @@ module
 
 public import Mathlib
 public import EnhancedAreaLaws.FirstMainResult.Polynomials
-public import ForMathlib.Analysis.InnerProductSpace.EigenvalueSum
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.EigenvalueSum
 
 /-!
 # From the polynomials `s_J`, `a_J` to all polynomials (thesis, Section 4.4, Step (i))

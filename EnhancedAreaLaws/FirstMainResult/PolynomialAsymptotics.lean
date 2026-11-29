@@ -11,7 +11,7 @@ public import EnhancedAreaLaws.FirstMainResult.Compactness
 public import EnhancedAreaLaws.FirstMainResult.KeyTheorems
 public import EnhancedAreaLaws.FirstMainResult.SineKernelComparison
 public import EnhancedAreaLaws.FirstMainResult.TraceDefect
-public import ForMathlib.Analysis.InnerProductSpace.EigenvalueSumPow
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.EigenvalueSumPow
 
 /-!
 # Asymptotics for polynomial test functions (thesis, Lemma 4.2.8 and Theorem 4.2.1)

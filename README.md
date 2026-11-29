@@ -48,26 +48,25 @@ Four documents accompany the code:
 
 ```bash
 lake exe cache get                      # download the compiled mathlib (once)
-lake build                              # build both libraries, ForMathlib and EnhancedAreaLaws
+lake build                              # build everything
 scripts/check.sh EnhancedAreaLaws/MainResults/Statements.lean   # type-check a single file
-lake exe runLinter ForMathlib           # mathlib's environment linters, for each library
-lake exe runLinter EnhancedAreaLaws
+lake exe runLinter EnhancedAreaLaws     # mathlib's environment linters
+scripts/check_formathlib_imports.sh     # EnhancedAreaLaws/ForMathlib must not import the thesis
 ```
 
 Lean and mathlib are pinned to `v4.37.0-rc1` (see `lean-toolchain` and `lakefile.toml`).
 
 ## Layout
 
-The package consists of two Lean libraries:
-
-* `ForMathlib` (root file `ForMathlib.lean`): general results that are candidates for mathlib. It
-  imports only mathlib, never the thesis, and its paths and namespaces mirror mathlib's.
-* `EnhancedAreaLaws` (root file `EnhancedAreaLaws.lean`): the thesis itself. It imports mathlib
-  and `ForMathlib`.
+General results that are candidates for mathlib are in `EnhancedAreaLaws/ForMathlib/`. Their
+paths mirror mathlib's and their declarations use mathlib's namespaces. They import only mathlib
+and each other, never the thesis; `scripts/check_formathlib_imports.sh` checks this, also in CI.
+Outside the following table, file paths such as `FirstMainResult/MainTheorem.lean` or
+`ForMathlib/…` are relative to `EnhancedAreaLaws/`.
 
 | Directory | Content |
 |---|---|
-| `ForMathlib/` | The library `ForMathlib`. |
+| `EnhancedAreaLaws/ForMathlib/` | General results that are candidates for mathlib. |
 | `EnhancedAreaLaws/Preliminaries/` | Chapter 2 of the thesis. |
 | `EnhancedAreaLaws/MainResults/` | Chapter 3: sets, test functions and the statements of the theorems. |
 | `EnhancedAreaLaws/Auxiliary/` | Appendix A. |
@@ -76,7 +75,7 @@ The package consists of two Lean libraries:
 | `EnhancedAreaLaws/SecondMainResult/` | Chapter 5: the proof of Theorem 3.2.2. |
 | `docs/erratum/` | The erratum of the thesis: `erratum_v2.tex`, `erratum.pdf` (earlier version) and `erratum_v3.tex`, `erratum_v3.pdf` (extended). |
 | `docs/notes/` | `proof_routes` (where the formal proofs differ from the printed ones), `literature_check` (comparison with the sources) and `prerequisites_scope` (the general theory added for the printed arguments of Chapter 2), each as `.tex` and `.pdf`. |
-| `scripts/` | `check.sh`, which type-checks a single file with the options of `lakefile.toml`. |
+| `scripts/` | `check.sh`, which type-checks a single file with the options of `lakefile.toml`, and `check_formathlib_imports.sh`. |
 | `sources/` | Copies of the cited papers and books; ignored by git. |
 
 The final statements are in `FirstMainResult/MainTheorem.lean` and
@@ -267,9 +266,9 @@ Section 3 of the erratum lists 63 misprints.
 
 ## Contributing parts to mathlib
 
-The files under `ForMathlib/` are written in mathlib style. Most of them still import all of
-`Mathlib`; the imports have to be minimized when a file is moved into a mathlib branch. Mathlib
-does not have Schatten classes yet.
+The files under `EnhancedAreaLaws/ForMathlib/` are written in mathlib style. Most of them still
+import all of `Mathlib`; the imports have to be minimized when a file is moved into a mathlib
+branch. Mathlib does not have Schatten classes yet.
 
 The general results stay in this repository until they are merged into mathlib; the thesis does
 not depend on a fork of mathlib. A contribution is prepared as a small pull request from a branch

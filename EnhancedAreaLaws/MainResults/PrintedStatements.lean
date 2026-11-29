@@ -6,7 +6,7 @@ Authors: Leonard Wetzel
 module
 
 public import Mathlib
-public import ForMathlib.Analysis.InnerProductSpace.EigenCalculus
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.EigenCalculus
 public import EnhancedAreaLaws.FirstMainResult.Approximation
 public import EnhancedAreaLaws.FirstMainResult.Compactness
 public import EnhancedAreaLaws.MainResults.TestFunctionShift

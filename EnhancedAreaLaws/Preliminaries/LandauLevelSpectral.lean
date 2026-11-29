@@ -6,8 +6,8 @@ Authors: Leonard Wetzel
 module
 
 public import Mathlib
-public import ForMathlib.Analysis.InnerProductSpace.EigenvalueSumComp
-public import ForMathlib.Analysis.InnerProductSpace.LinearPMap.FunctionalCalculus
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.EigenvalueSumComp
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.LinearPMap.FunctionalCalculus
 public import EnhancedAreaLaws.Preliminaries.LandauProjection
 public import EnhancedAreaLaws.Preliminaries.LandauSpectrum
 

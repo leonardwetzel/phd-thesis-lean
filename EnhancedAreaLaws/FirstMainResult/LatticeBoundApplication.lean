@@ -8,8 +8,8 @@ module
 public import Mathlib
 public import EnhancedAreaLaws.Auxiliary.SmoothedIndicatorSums
 public import EnhancedAreaLaws.FirstMainResult.LeftConvolution
-public import ForMathlib.Analysis.InnerProductSpace.Schatten.AdjointCompSelf
-public import ForMathlib.Analysis.InnerProductSpace.Schatten.IntegralOperatorComp
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.AdjointCompSelf
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.IntegralOperatorComp
 public import EnhancedAreaLaws.Literature.BirmanSolomyak
 
 /-!

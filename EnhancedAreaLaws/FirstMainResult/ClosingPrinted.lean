@@ -9,8 +9,8 @@ public import Mathlib
 public import EnhancedAreaLaws.MainResults.PrintedStatements
 public import EnhancedAreaLaws.FirstMainResult.Closing
 public import EnhancedAreaLaws.FirstMainResult.TraceClass
-public import ForMathlib.Analysis.InnerProductSpace.Schatten.Positive
-public import ForMathlib.Analysis.InnerProductSpace.Schatten.TraceSum
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.Positive
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.TraceSum
 
 /-!
 # Closing the asymptotics as printed (thesis, Section 4.4, Steps (ii)–(iv))

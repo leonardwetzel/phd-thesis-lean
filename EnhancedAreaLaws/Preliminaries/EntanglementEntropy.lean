@@ -5,7 +5,7 @@ Authors: Leonard Wetzel
 -/
 module
 
-public import ForMathlib.Analysis.InnerProductSpace.EigenvalueSum
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.EigenvalueSum
 public import EnhancedAreaLaws.Preliminaries.EntropyFunctions
 
 /-!

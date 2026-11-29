@@ -6,7 +6,7 @@ Authors: Leonard Wetzel
 module
 
 public import Mathlib
-public import ForMathlib.Analysis.InnerProductSpace.EigenvalueSum
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.EigenvalueSum
 public import EnhancedAreaLaws.MainResults.EnhancedAreaLaw
 public import EnhancedAreaLaws.MainResults.Statements
 public import EnhancedAreaLaws.MainResults.TestFunctions

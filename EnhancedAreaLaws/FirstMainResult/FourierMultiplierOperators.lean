@@ -8,7 +8,7 @@ module
 public import Mathlib
 public import EnhancedAreaLaws.FirstMainResult.BlockTraces
 public import EnhancedAreaLaws.FirstMainResult.LatticeBoundApplication
-public import ForMathlib.Analysis.Fourier.L2Multiplier
+public import EnhancedAreaLaws.ForMathlib.Analysis.Fourier.L2Multiplier
 
 /-!
 # The operators `S_l`, `K_l` and `f ℱ g ℱ*` (thesis, Lemma 2.2.4, Sections 4.2 and 4.3)

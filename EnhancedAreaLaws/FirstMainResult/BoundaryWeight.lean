@@ -7,7 +7,7 @@ module
 
 public import Mathlib
 public import EnhancedAreaLaws.FirstMainResult.SineKernel
-public import ForMathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
+public import EnhancedAreaLaws.ForMathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
 
 /-!
 # The one-dimensional estimates in the proof of Lemma 4.2.7 (thesis, (4.56)-(4.63), (4.68)-(4.70))

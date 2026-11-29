@@ -7,7 +7,7 @@ module
 
 public import Mathlib
 public import EnhancedAreaLaws.Preliminaries.LandauHamiltonian
-public import ForMathlib.Analysis.InnerProductSpace.LinearPMap.Spectrum
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.LinearPMap.Spectrum
 
 /-!
 # The magnetic Schrödinger operator on `L²(ℝ²)` (thesis, Sections 2.1.1 and 2.1.2)

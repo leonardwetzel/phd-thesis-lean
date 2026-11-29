@@ -8,7 +8,7 @@ module
 public import Mathlib
 public import EnhancedAreaLaws.FirstMainResult.BlockChainIntegrand
 public import EnhancedAreaLaws.FirstMainResult.BlockTraces
-public import ForMathlib.Analysis.InnerProductSpace.Schatten.IntegralOperatorTraceCyclic
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.IntegralOperatorTraceCyclic
 
 /-!
 # The traces of the blocks as integrals (thesis, equations (4.52), (4.54), (4.64), (4.65))

@@ -8,8 +8,8 @@ module
 public import Mathlib
 public import EnhancedAreaLaws.Auxiliary.SmoothedIndicator
 public import EnhancedAreaLaws.FirstMainResult.Reduction
-public import ForMathlib.Analysis.InnerProductSpace.Schatten.IntegralOperator
-public import ForMathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.IntegralOperator
+public import EnhancedAreaLaws.ForMathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
 
 /-!
 # The integral kernels of `1_{[-L,L]²} V` and of `T_L` (thesis, equation (4.4))

@@ -7,7 +7,7 @@ module
 
 public import Mathlib
 public import EnhancedAreaLaws.FirstMainResult.CutoffKernel
-public import ForMathlib.Analysis.InnerProductSpace.Schatten.IntegralOperatorComp
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.IntegralOperatorComp
 
 /-!
 # The integral kernel of `T_L` (thesis, Lemma 4.1.1, equation (4.4))

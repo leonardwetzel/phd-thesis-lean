@@ -9,7 +9,7 @@ public import Mathlib
 public import EnhancedAreaLaws.FirstMainResult.BandIntervals
 public import EnhancedAreaLaws.FirstMainResult.Kernel
 public import EnhancedAreaLaws.Preliminaries.LandauLevel
-public import ForMathlib.Analysis.InnerProductSpace.Schatten.IntegralOperatorComp
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.IntegralOperatorComp
 
 /-!
 # The sine-kernel operator on an interval (thesis, Section 4.2.3)

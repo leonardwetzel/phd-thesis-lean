@@ -15,7 +15,7 @@ public import EnhancedAreaLaws.FirstMainResult.ProjectionDefect
 public import EnhancedAreaLaws.FirstMainResult.SobolevApplication
 public import EnhancedAreaLaws.FirstMainResult.TraceClass
 public import EnhancedAreaLaws.FirstMainResult.TraceDefect
-public import ForMathlib.MeasureTheory.Function.LpSpace.IndicatorCLMBlock
+public import EnhancedAreaLaws.ForMathlib.MeasureTheory.Function.LpSpace.IndicatorCLMBlock
 public import EnhancedAreaLaws.Literature.Sobolev
 
 /-!

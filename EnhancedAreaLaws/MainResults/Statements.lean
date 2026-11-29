@@ -6,7 +6,7 @@ Authors: Leonard Wetzel
 module
 
 public import Mathlib
-public import ForMathlib.Analysis.InnerProductSpace.Schatten.HilbertSchmidt
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.HilbertSchmidt
 public import EnhancedAreaLaws.MainResults.Sets
 public import EnhancedAreaLaws.MainResults.TestFunctions
 public import EnhancedAreaLaws.Preliminaries.LandauProjection

@@ -7,9 +7,9 @@ module
 
 public import Mathlib
 public import EnhancedAreaLaws.FirstMainResult.MomentumCut
-public import ForMathlib.Analysis.InnerProductSpace.Schatten.Positive
-public import ForMathlib.Analysis.InnerProductSpace.Schatten.TraceSum
-public import ForMathlib.MeasureTheory.Function.LpSpace.IndicatorCLMBlock
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.Positive
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.TraceSum
+public import EnhancedAreaLaws.ForMathlib.MeasureTheory.Function.LpSpace.IndicatorCLMBlock
 
 /-!
 # The block-diagonal part of `1_{βΓ} T_l 1_{βΓ}` (thesis, Section 4.2.1)

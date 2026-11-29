@@ -10,7 +10,7 @@ public import EnhancedAreaLaws.FirstMainResult.BlockKernelBounds
 public import EnhancedAreaLaws.FirstMainResult.DiagonalBlocks
 public import EnhancedAreaLaws.FirstMainResult.KernelBounds
 public import EnhancedAreaLaws.FirstMainResult.OffDiagonalBound
-public import ForMathlib.Analysis.InnerProductSpace.Schatten.IntegralOperatorTrace
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.IntegralOperatorTrace
 
 /-!
 # Reduction to the diagonal blocks (thesis, Section 4.2.1)

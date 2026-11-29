@@ -5,7 +5,7 @@ Authors: Leonard Wetzel
 -/
 module
 
-public import ForMathlib.Analysis.SpecialFunctions.BinaryEntropy
+public import EnhancedAreaLaws.ForMathlib.Analysis.SpecialFunctions.BinaryEntropy
 
 import Mathlib.Analysis.Convex.SpecificFunctions.Pow
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv

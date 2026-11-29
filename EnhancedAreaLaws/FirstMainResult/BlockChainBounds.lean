@@ -8,7 +8,7 @@ module
 public import Mathlib
 public import EnhancedAreaLaws.FirstMainResult.BlockChainIntegrand
 public import EnhancedAreaLaws.FirstMainResult.BoundaryWeight
-public import ForMathlib.MeasureTheory.Constructions.PiFinProd
+public import EnhancedAreaLaws.ForMathlib.MeasureTheory.Constructions.PiFinProd
 
 /-!
 # The remainder terms in the proof of Lemma 4.2.7 (thesis, (4.55)-(4.63), (4.66)-(4.70))

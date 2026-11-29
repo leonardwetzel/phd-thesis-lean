@@ -6,7 +6,7 @@ Authors: Leonard Wetzel
 module
 
 public import Mathlib
-public import ForMathlib.MeasureTheory.Function.LpSpace.IndicatorCLM
+public import EnhancedAreaLaws.ForMathlib.MeasureTheory.Function.LpSpace.IndicatorCLM
 public import EnhancedAreaLaws.Preliminaries.EntanglementEntropy
 public import EnhancedAreaLaws.Preliminaries.LandauLevel
 
