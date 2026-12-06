@@ -10,3 +10,6 @@
 *.fls
 *.fdb_latexmk
 *.synctex.gz
+
+# local notes on the formalization (not part of the repository)
+/docs/notes/

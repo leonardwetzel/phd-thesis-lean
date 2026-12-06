@@ -32,18 +32,9 @@ Every file compiles without `sorry`, and the theorems depend only on Lean's thre
 the thesis, with the corrections of the erratum. The places where a formal proof takes another
 route than the printed one, and the misprints and gaps found on the way, are listed below.
 
-Four documents accompany the code:
-
-* [`docs/erratum/erratum_v3.pdf`](docs/erratum/erratum_v3.pdf): the erratum of the thesis, extended by the
-  errors and misprints found during the formalization (`erratum_v2.tex` and `erratum.pdf` are the
-  earlier version);
-* [`docs/notes/proof_routes.pdf`](docs/notes/proof_routes.pdf): where the formal proofs differ from the
-  printed ones, why, and the formal proofs written out in ordinary mathematical language;
-* [`docs/notes/literature_check.pdf`](docs/notes/literature_check.pdf): the comparison of the five results
-  quoted from the literature with their sources;
-* [`docs/notes/prerequisites_scope.pdf`](docs/notes/prerequisites_scope.pdf): the general theory that
-  was missing for the printed arguments (unbounded operators, functional calculus, Fourier analysis
-  on `L²`, the harmonic oscillator), its scope and its status.
+The erratum of the thesis, extended by the errors and misprints found during the formalization,
+is [`docs/erratum/erratum_v3.pdf`](docs/erratum/erratum_v3.pdf) (`erratum_v2.tex` and `erratum.pdf`
+are the earlier version).
 
 ## Working with the project
 
@@ -75,7 +66,6 @@ Outside the following table, file paths such as `FirstMainResult/MainTheorem.lea
 | `EnhancedAreaLaws/FirstMainResult/` | Chapter 4 and the erratum: the proof of Theorems 3.1.1 and 3.1.3. |
 | `EnhancedAreaLaws/SecondMainResult/` | Chapter 5: the proof of Theorem 3.2.2. |
 | `docs/erratum/` | The erratum of the thesis: `erratum_v2.tex`, `erratum.pdf` (earlier version) and `erratum_v3.tex`, `erratum_v3.pdf` (extended). |
-| `docs/notes/` | `proof_routes` (where the formal proofs differ from the printed ones), `literature_check` (comparison with the sources) and `prerequisites_scope` (the general theory added for the printed arguments of Chapter 2), each as `.tex` and `.pdf`. |
 | `scripts/` | `check.sh`, which type-checks a single file with the options of `lakefile.toml`, and `check_formathlib_imports.sh`. |
 | `sources/` | Copies of the cited papers and books; ignored by git. |
 
@@ -159,16 +149,13 @@ Results from the literature that are stated as propositions:
 
 The statements used in the thesis have been compared with the sources (copies in `sources/`,
 which are not part of the repository): each of them is a special case of the cited result, and
-each of the five propositions follows from its source. The details are in
-[`docs/notes/literature_check.pdf`](docs/notes/literature_check.pdf).
+each of the five propositions follows from its source.
 
 ## Where the formal proofs take another route than the printed ones
 
 The statements of the numbered theorems and lemmas are those of the thesis (with the corrections
 of the erratum), and the proofs follow its chain of lemmas. Where the formal proof of a statement
-is not the printed one, the printed computation itself is *not* what has been checked. The note
-[`docs/notes/proof_routes.pdf`](docs/notes/proof_routes.pdf) lists all such places, gives the reason for
-each deviation and writes out the formal proofs in ordinary mathematical language. Only one
+is not the printed one, the printed computation itself is *not* what has been checked. Only one
 place remains where the printed text could not be followed for lack of theory in mathlib: (2.44),
 (2.45) in full generality. Elsewhere the printed argument is formalized as well, or the formal
 argument is the simpler one. In short:
