@@ -64,8 +64,6 @@ through the printed proofs wherever these are formalized:
   of Sobolev, which follows from the hypothesis `SobolevSchattenBound` by
   `EnhancedAreaLaws.sobolevSchattenBound_iff_sobolevSchattenBoundOp`. The sums (A.3) and (A.4)
   over the blocks in (4.147) are those of `FirstMainResult/SchattenBound.lean`.
-* As in `FirstMainResult/SchattenBound.lean`, the `q`-triangle inequality for two operators is
-  used with the constant `2`.
 -/
 
 public section
@@ -412,7 +410,7 @@ theorem exists_forall_eSchattenNorm_indicatorCLM_comp_momentumBoxOperator_le_pri
     hSobOp.exists_forall_tsum_eSchattenNorm_indicatorCLM_comp_leftSineOperator_le_printedRoute
       hq hq1
   have hlog2 : 0 < Real.log 2 := Real.log_pos one_lt_two
-  refine ⟨2 * (2 * Ca) + 4 * (|Cb| / Real.log 2) + 4 * |Cc|, by positivity, fun l hl ↦ ?_⟩
+  refine ⟨2 * Ca + |Cb| / Real.log 2 + |Cc|, by positivity, fun l hl ↦ ?_⟩
   have hl1 : 1 ≤ l := by linarith
   have hl0 : 0 < l := by linarith
   have hlogl : Real.log 2 ≤ Real.log l := Real.log_le_log zero_lt_two hl
@@ -477,21 +475,19 @@ theorem exists_forall_eSchattenNorm_indicatorCLM_comp_momentumBoxOperator_le_pri
     refine (eSchattenNorm_rpow_indicatorCLM_comp_comp_indicatorCLM_compl_le one_pos hq
       (by linarith) _).trans ((hCc l hl).trans (ENNReal.ofReal_le_ofReal ?_))
     exact mul_le_mul_of_nonneg_right (le_abs_self _) hX
-  have h1 := ContinuousLinearMap.eSchattenNorm_rpow_add_le_two_mul
+  have h1 := ContinuousLinearMap.eSchattenNorm_rpow_add_le
     (P ∘L (momentumBoxOperator one_pos l - leftGaussOperator l) ∘L Q)
     (P ∘L (leftGaussOperator l - leftSineOperator l) ∘L Q + P ∘L leftSineOperator l ∘L Q)
     hp₀ hp₁
-  have h2 := ContinuousLinearMap.eSchattenNorm_rpow_add_le_two_mul
+  have h2 := ContinuousLinearMap.eSchattenNorm_rpow_add_le
     (P ∘L (leftGaussOperator l - leftSineOperator l) ∘L Q) (P ∘L leftSineOperator l ∘L Q)
     hp₀ hp₁
   rw [ENNReal.toReal_ofReal hq.le] at h1 h2
   rw [hdec]
   refine h1.trans ?_
-  refine (mul_le_mul' le_rfl (add_le_add ha (h2.trans
-    (mul_le_mul' le_rfl (add_le_add hb hc))))).trans_eq ?_
-  rw [← ENNReal.ofReal_add (by positivity) (by positivity), ← ENNReal.ofReal_ofNat 2,
-    ← ENNReal.ofReal_mul zero_le_two, ← ENNReal.ofReal_add (by positivity) (by positivity),
-    ← ENNReal.ofReal_mul zero_le_two]
+  refine (add_le_add ha (h2.trans (add_le_add hb hc))).trans_eq ?_
+  rw [← ENNReal.ofReal_add (by positivity) (by positivity),
+    ← ENNReal.ofReal_add (by positivity) (by positivity)]
   congr 1
   ring
 

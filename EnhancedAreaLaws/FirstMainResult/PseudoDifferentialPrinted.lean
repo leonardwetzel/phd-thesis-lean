@@ -78,9 +78,6 @@ The steps of the printed proof are the following.
   symbols which occur in the proof. The symbols `a_l` and `1_Ω` are discontinuous, so that (4.124)
   is used beyond the class `C(ℝ × ℝ)` of symbols for which it is introduced in the thesis. The
   identities (4.126), (4.128), (4.129) and (4.134) are identities of bounded operators on `L²(ℝ)`.
-* The `q`-triangle inequality of the thesis, (2.44), is replaced by
-  `ContinuousLinearMap.eSchattenNorm_rpow_add_le_two_mul`, which holds with an additional factor
-  `2`. This only changes the constants.
 * `SobolevSchattenBoundOp` asks for supports in open balls, as in [Sob14]. The thesis writes the
   supports of the cut-off functions as the closed balls `[-1/2, 3/2]` and `[-2, 2]`. The cut-off
   functions are therefore chosen with the smaller supports `[-1/4, 5/4]` and `[-3/2, 3/2]`; the
@@ -516,21 +513,21 @@ theorem indicatorCLM_comp_pseudoDiffOp_eq_comp_pseudoDiffProj_Ioo {l : ℝ} (hl 
 
 /-! ### The decompositions (4.131)-(4.132) -/
 
-/-- **Estimate (4.131)**, with the factor `2` of the `q`-triangle inequality for two arbitrary
-operators: the quasi-norm of `1_{[0,1]} W 1_{[0,1]ᶜ}` is controlled by the quasi-norms of
-`1_{[0,∞)} W 1_{(-∞,0)}` and `1_{(-∞,1]} W 1_{(1,∞)}`. -/
+/-- **Estimate (4.131)**, by the `q`-triangle inequality (2.44): the quasi-norm of
+`1_{[0,1]} W 1_{[0,1]ᶜ}` is controlled by the quasi-norms of `1_{[0,∞)} W 1_{(-∞,0)}` and
+`1_{(-∞,1]} W 1_{(1,∞)}`. -/
 theorem eSchattenNorm_rpow_indicatorCLM_Icc_zero_one_comp_comp_compl_le
     (W : Lp ℂ 2 (volume : Measure ℝ) →L[ℂ] Lp ℂ 2 (volume : Measure ℝ)) {p : ℝ≥0∞}
     (hp₀ : p ≠ 0) (hp : p ≤ 1) :
     (Lp.indicatorCLM ℂ 2 volume (measurableSet_Icc : MeasurableSet (Icc (0 : ℝ) 1)) ∘L W ∘L
         Lp.indicatorCLM ℂ 2 volume
           (measurableSet_Icc : MeasurableSet (Icc (0 : ℝ) 1)).compl).eSchattenNorm p ^ p.toReal ≤
-      2 * ((Lp.indicatorCLM ℂ 2 volume (measurableSet_Ici : MeasurableSet (Ici (0 : ℝ))) ∘L W ∘L
+      (Lp.indicatorCLM ℂ 2 volume (measurableSet_Ici : MeasurableSet (Ici (0 : ℝ))) ∘L W ∘L
           Lp.indicatorCLM ℂ 2 volume
             (measurableSet_Iio : MeasurableSet (Iio (0 : ℝ)))).eSchattenNorm p ^ p.toReal +
         (Lp.indicatorCLM ℂ 2 volume (measurableSet_Iic : MeasurableSet (Iic (1 : ℝ))) ∘L W ∘L
           Lp.indicatorCLM ℂ 2 volume
-            (measurableSet_Ioi : MeasurableSet (Ioi (1 : ℝ)))).eSchattenNorm p ^ p.toReal) := by
+            (measurableSet_Ioi : MeasurableSet (Ioi (1 : ℝ)))).eSchattenNorm p ^ p.toReal := by
   have h := eSchattenNorm_rpow_indicatorCLM_Icc_comp_comp_compl_le W zero_le_one hp₀ hp
   have e₁ : (Lp.indicatorCLM ℂ 2 volume (measurableSet_Ioi : MeasurableSet (Ioi (0 : ℝ))) :
       Lp ℂ 2 (volume : Measure ℝ) →L[ℂ] Lp ℂ 2 (volume : Measure ℝ)) =
@@ -587,24 +584,23 @@ theorem pseudoDiffProj_Ioo_eq_sub (l : ℝ) :
   exact Lp.fourierMultiplierCLM_congr_ae _ _
     (.of_forall fun ξ ↦ indicator_Ioo_eq_sub (2 * π / l * ξ))
 
-/-- **Estimate (4.132)**, with the factor `2` of the `q`-triangle inequality for two arbitrary
-operators: `‖1_S A P_{(-1,1),l} 1_T‖_p^p ≤
-2 (‖1_S A P_{(-∞,1),l} 1_T‖_p^p + ‖1_S A P_{(-∞,-1],l} 1_T‖_p^p)`. -/
+/-- **Estimate (4.132)**, by the `q`-triangle inequality (2.44): `‖1_S A P_{(-1,1),l} 1_T‖_p^p ≤
+‖1_S A P_{(-∞,1),l} 1_T‖_p^p + ‖1_S A P_{(-∞,-1],l} 1_T‖_p^p`. -/
 theorem eSchattenNorm_rpow_indicatorCLM_comp_pseudoDiffProj_Ioo_le
     (A : Lp ℂ 2 (volume : Measure ℝ) →L[ℂ] Lp ℂ 2 (volume : Measure ℝ)) (l : ℝ) {S T : Set ℝ}
     (hS : MeasurableSet S) (hT : MeasurableSet T) {p : ℝ≥0∞} (hp₀ : p ≠ 0) (hp : p ≤ 1) :
     (Lp.indicatorCLM ℂ 2 volume hS ∘L
         (A ∘L pseudoDiffProj l (measurableSet_Ioo : MeasurableSet (Ioo (-1 : ℝ) 1))) ∘L
         Lp.indicatorCLM ℂ 2 volume hT).eSchattenNorm p ^ p.toReal ≤
-      2 * ((Lp.indicatorCLM ℂ 2 volume hS ∘L
+      (Lp.indicatorCLM ℂ 2 volume hS ∘L
           (A ∘L pseudoDiffProj l (measurableSet_Iio : MeasurableSet (Iio (1 : ℝ)))) ∘L
           Lp.indicatorCLM ℂ 2 volume hT).eSchattenNorm p ^ p.toReal +
         (Lp.indicatorCLM ℂ 2 volume hS ∘L
           (A ∘L pseudoDiffProj l (measurableSet_Iic : MeasurableSet (Iic (-1 : ℝ)))) ∘L
-          Lp.indicatorCLM ℂ 2 volume hT).eSchattenNorm p ^ p.toReal) := by
+          Lp.indicatorCLM ℂ 2 volume hT).eSchattenNorm p ^ p.toReal := by
   rw [pseudoDiffProj_Ioo_eq_sub, ContinuousLinearMap.comp_sub, ContinuousLinearMap.sub_comp,
     ContinuousLinearMap.comp_sub, sub_eq_add_neg]
-  refine (ContinuousLinearMap.eSchattenNorm_rpow_add_le_two_mul _ _ hp₀ hp).trans ?_
+  refine (ContinuousLinearMap.eSchattenNorm_rpow_add_le _ _ hp₀ hp).trans ?_
   rw [ContinuousLinearMap.eSchattenNorm_neg]
 
 /-! ### Modulations: (4.133)-(4.135) -/
@@ -918,7 +914,7 @@ theorem SobolevSchattenBoundOp.exists_forall_eSchattenNorm_rpow_pseudoDiffProj_I
     h.exists_forall_eSchattenNorm_rpow_le hq hq1 (hshift 1 hone).1 (hshift 1 hone).2
   obtain ⟨C₂, hC₂, hC₂'⟩ :=
     h.exists_forall_eSchattenNorm_rpow_le hq hq1 (hshift (-1) hneg).1 (hshift (-1) hneg).2
-  refine ⟨2 * (C₁ + C₂), ENNReal.mul_ne_top ENNReal.ofNat_ne_top (ENNReal.add_ne_top.2 ⟨hC₁, hC₂⟩),
+  refine ⟨C₁ + C₂, ENNReal.add_ne_top.2 ⟨hC₁, hC₂⟩,
     fun l u φ hl hφc hφs S T hS hT hST hφ hχ' ↦ ?_⟩
   have hl₀ : l ≠ 0 := (show (0 : ℝ) < l by linarith).ne'
   have hχp : MemLp (fun ξ ↦ χ (ξ + 1)) ∞ volume :=
@@ -937,16 +933,16 @@ theorem SobolevSchattenBoundOp.exists_forall_eSchattenNorm_rpow_pseudoDiffProj_I
   have b₁ := hC₁' l u φ hl hφc hφs S T (Iio 0) hS hT measurableSet_Iio hST (.refl _ _) hφ hχp
   have b₂ := hC₂' l u φ hl hφc hφs S T (Iic 0) hS hT measurableSet_Iic hST Iio_ae_eq_Iic.symm
     hφ hχm
-  calc 2 * ((Lp.indicatorCLM ℂ 2 volume hS ∘L (pseudoDiffOp l hφ hχp ∘L
+  calc (Lp.indicatorCLM ℂ 2 volume hS ∘L (pseudoDiffOp l hφ hχp ∘L
           pseudoDiffProj l (measurableSet_Iio : MeasurableSet (Iio (0 : ℝ)))) ∘L
           Lp.indicatorCLM ℂ 2 volume hT).eSchattenNorm (ENNReal.ofReal q) ^ q +
         (Lp.indicatorCLM ℂ 2 volume hS ∘L (pseudoDiffOp l hφ hχm ∘L
           pseudoDiffProj l (measurableSet_Iic : MeasurableSet (Iic (0 : ℝ)))) ∘L
-          Lp.indicatorCLM ℂ 2 volume hT).eSchattenNorm (ENNReal.ofReal q) ^ q)
-    _ ≤ 2 * (C₁ * ENNReal.ofReal (Real.log l) * symbolNorm (⌈1 / q⌉₊ + 1) 1 φ ^ q +
-          C₂ * ENNReal.ofReal (Real.log l) * symbolNorm (⌈1 / q⌉₊ + 1) 1 φ ^ q) := by
+          Lp.indicatorCLM ℂ 2 volume hT).eSchattenNorm (ENNReal.ofReal q) ^ q
+    _ ≤ C₁ * ENNReal.ofReal (Real.log l) * symbolNorm (⌈1 / q⌉₊ + 1) 1 φ ^ q +
+          C₂ * ENNReal.ofReal (Real.log l) * symbolNorm (⌈1 / q⌉₊ + 1) 1 φ ^ q := by
       gcongr
-    _ = 2 * (C₁ + C₂) * ENNReal.ofReal (Real.log l) * symbolNorm (⌈1 / q⌉₊ + 1) 1 φ ^ q := by
+    _ = (C₁ + C₂) * ENNReal.ofReal (Real.log l) * symbolNorm (⌈1 / q⌉₊ + 1) 1 φ ^ q := by
       ring
 
 /-! ### Cut-off functions and the Leibniz rule -/
@@ -1102,10 +1098,10 @@ theorem SobolevSchattenBoundOp.exists_forall_eSchattenNorm_indicatorCLM_comp_lef
   obtain ⟨A, hA⟩ := exists_forall_abs_iteratedDeriv_le (hψ (⌈1 / q⌉₊ + 1)) hψc
   set D : ℝ := ((⌈1 / q⌉₊ + 1 : ℕ) + 1) * A *
     ∑ k ∈ Finset.range (⌈1 / q⌉₊ + 1 + 1), (2 * 1 : ℝ) ^ k
-  have hfin : 4 * C₁ * ENNReal.ofReal D ^ q ≠ ∞ :=
+  have hfin : 2 * C₁ * ENNReal.ofReal D ^ q ≠ ∞ :=
     ENNReal.mul_ne_top (ENNReal.mul_ne_top ENNReal.ofNat_ne_top hC₁)
       (ENNReal.rpow_ne_top_of_nonneg hq.le ENNReal.ofReal_ne_top)
-  refine ⟨(4 * C₁ * ENNReal.ofReal D ^ q).toReal, fun l n hl ↦ ?_⟩
+  refine ⟨(2 * C₁ * ENNReal.ofReal D ^ q).toReal, fun l n hl ↦ ?_⟩
   have hl₀ : 0 < l := by linarith
   set B : ℝ≥0∞ := ⨆ k ∈ Finset.range (⌈1 / q⌉₊ + 2), ⨆ w ∈ Icc (n - 1 / 2) (n + 3 / 2),
     ‖iteratedDeriv k (smoothedIndicator l) w‖ₑ
@@ -1186,7 +1182,7 @@ theorem SobolevSchattenBoundOp.exists_forall_eSchattenNorm_indicatorCLM_comp_lef
   have t₂ := hC₁' l (-1 / 2) (fun x ↦ φ (x + 1)) hl hφc' hφs' (Iic 0) (Ioi 0) measurableSet_Iic
     measurableSet_Ioi (Or.inr ⟨Iio_ae_eq_Iic.symm, .refl _ _⟩) hφt' hχt
   rw [hN'] at t₂
-  calc 2 * ((Lp.indicatorCLM ℂ 2 volume (measurableSet_Ici : MeasurableSet (Ici (0 : ℝ))) ∘L
+  calc (Lp.indicatorCLM ℂ 2 volume (measurableSet_Ici : MeasurableSet (Ici (0 : ℝ))) ∘L
           (pseudoDiffOp l hφt hχt ∘L
             pseudoDiffProj l (measurableSet_Ioo : MeasurableSet (Ioo (-1 : ℝ) 1))) ∘L
           Lp.indicatorCLM ℂ 2 volume
@@ -1197,14 +1193,14 @@ theorem SobolevSchattenBoundOp.exists_forall_eSchattenNorm_indicatorCLM_comp_lef
             pseudoDiffProj l (measurableSet_Ioo : MeasurableSet (Ioo (-1 : ℝ) 1))) ∘L
           Lp.indicatorCLM ℂ 2 volume
             (measurableSet_Ioi : MeasurableSet (Ioi (0 : ℝ)))).eSchattenNorm
-          (ENNReal.ofReal q) ^ q)
-    _ ≤ 2 * (C₁ * ENNReal.ofReal (Real.log l) * symbolNorm (⌈1 / q⌉₊ + 1) 1 φ ^ q +
-          C₁ * ENNReal.ofReal (Real.log l) * symbolNorm (⌈1 / q⌉₊ + 1) 1 φ ^ q) := by
+          (ENNReal.ofReal q) ^ q
+    _ ≤ C₁ * ENNReal.ofReal (Real.log l) * symbolNorm (⌈1 / q⌉₊ + 1) 1 φ ^ q +
+          C₁ * ENNReal.ofReal (Real.log l) * symbolNorm (⌈1 / q⌉₊ + 1) 1 φ ^ q := by
       gcongr
-    _ ≤ 2 * (C₁ * ENNReal.ofReal (Real.log l) * (ENNReal.ofReal D * B) ^ q +
-          C₁ * ENNReal.ofReal (Real.log l) * (ENNReal.ofReal D * B) ^ q) := by
+    _ ≤ C₁ * ENNReal.ofReal (Real.log l) * (ENNReal.ofReal D * B) ^ q +
+          C₁ * ENNReal.ofReal (Real.log l) * (ENNReal.ofReal D * B) ^ q := by
       gcongr
-    _ = ENNReal.ofReal ((4 * C₁ * ENNReal.ofReal D ^ q).toReal * Real.log l) * B ^ q := by
+    _ = ENNReal.ofReal ((2 * C₁ * ENNReal.ofReal D ^ q).toReal * Real.log l) * B ^ q := by
       rw [ENNReal.ofReal_mul ENNReal.toReal_nonneg, ENNReal.ofReal_toReal hfin,
         ENNReal.mul_rpow_of_nonneg _ _ hq.le]
       ring

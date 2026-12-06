@@ -8,7 +8,7 @@ module
 public import Mathlib
 public import EnhancedAreaLaws.Auxiliary.KernelDifference
 public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.Isometry
-public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.QuasiTriangle
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.QuasiTriangleGeneral
 public import EnhancedAreaLaws.Literature.Sobolev
 
 /-!
@@ -83,9 +83,6 @@ hypothesis `EnhancedAreaLaws.SobolevSchattenBound`. The derivation follows equat
   contained in open balls. Therefore the cut-off functions are chosen with supports in closed
   balls of smaller radii: `3 β / 4` instead of `β` in the space variable and `3 / 2` instead of
   `2` in the frequency variable.
-* The `q`-triangle inequality of the thesis is replaced by
-  `ContinuousLinearMap.eSchattenNorm_rpow_add_le_two_mul`, which holds with an additional
-  factor `2`. This only changes the constant.
 * The operator on the left-hand side of (4.136) is printed with the factor `1_{(-∞,0]ᶜ}` on the
   right. The operator which is estimated there is the first one on the right-hand side of
   (4.132), conjugated with `Ũ_l`, and its right factor is `1_{(-∞,0)}`. This is the operator
@@ -729,12 +726,12 @@ theorem eSchattenNorm_rpow_indicatorCLM_Icc_comp_comp_compl_le
     (Lp.indicatorCLM ℂ 2 volume (measurableSet_Icc : MeasurableSet (Icc a b)) ∘L W ∘L
         Lp.indicatorCLM ℂ 2 volume
           (measurableSet_Icc : MeasurableSet (Icc a b)).compl).eSchattenNorm p ^ p.toReal ≤
-      2 * ((Lp.indicatorCLM ℂ 2 volume (measurableSet_Ioi : MeasurableSet (Ioi a)) ∘L W ∘L
+      (Lp.indicatorCLM ℂ 2 volume (measurableSet_Ioi : MeasurableSet (Ioi a)) ∘L W ∘L
           Lp.indicatorCLM ℂ 2 volume
             (measurableSet_Ioi : MeasurableSet (Ioi a)).compl).eSchattenNorm p ^ p.toReal +
         (Lp.indicatorCLM ℂ 2 volume (measurableSet_Iio : MeasurableSet (Iio b)) ∘L W ∘L
           Lp.indicatorCLM ℂ 2 volume
-            (measurableSet_Iio : MeasurableSet (Iio b)).compl).eSchattenNorm p ^ p.toReal) := by
+            (measurableSet_Iio : MeasurableSet (Iio b)).compl).eSchattenNorm p ^ p.toReal := by
   have hset : (Icc a b)ᶜ = Iio a ∪ Ioi b := by
     ext x
     simp only [mem_compl_iff, mem_Icc, not_and_or, not_le, mem_union, mem_Iio, mem_Ioi]
@@ -746,7 +743,7 @@ theorem eSchattenNorm_rpow_indicatorCLM_Icc_comp_comp_compl_le
     rw [← Lp.indicatorCLM_union ℂ measurableSet_Iio measurableSet_Ioi hd]
     exact Lp.indicatorCLM_congr_set ℂ _ _ (.of_eq hset)
   rw [hsum, ContinuousLinearMap.comp_add, ContinuousLinearMap.comp_add]
-  refine (ContinuousLinearMap.eSchattenNorm_rpow_add_le_two_mul _ _ hp₀ hp).trans ?_
+  refine (ContinuousLinearMap.eSchattenNorm_rpow_add_le _ _ hp₀ hp).trans ?_
   gcongr
   · refine Lp.eSchattenNorm_indicatorCLM_comp_comp_indicatorCLM_mono W _ _ _ _ ?_
       (.of_forall fun x hx ↦ lt_asymm hx) p
@@ -862,7 +859,7 @@ theorem SobolevSchattenBound.exists_forall_eSchattenNorm_halfLine_le
     h.exists_forall_eSchattenNorm_modulation_le hβ hq hq1 (hshift 1 hone).1 (hshift 1 hone).2
   obtain ⟨C₂, hC₂, hC₂'⟩ :=
     h.exists_forall_eSchattenNorm_modulation_le hβ hq hq1 (hshift (-1) hneg).1 (hshift (-1) hneg).2
-  refine ⟨2 * (C₁ + C₂), ENNReal.mul_ne_top ENNReal.ofNat_ne_top (ENNReal.add_ne_top.2 ⟨hC₁, hC₂⟩),
+  refine ⟨C₁ + C₂, ENNReal.add_ne_top.2 ⟨hC₁, hC₂⟩,
     fun l u F G hl hFc hFs hGk Λ hΛ hΛ' hF hG ↦ ?_⟩
   -- the decomposition of the sine kernel
   have hl₀ : l ≠ 0 := by linarith
@@ -891,7 +888,7 @@ theorem SobolevSchattenBound.exists_forall_eSchattenNorm_halfLine_le
       -(Lp.indicatorCLM ℂ 2 volume hΛ ∘L leftConvolutionOperator hF hG₂ ∘L
         Lp.indicatorCLM ℂ 2 volume hΛ.compl) := by
     rw [hdec, ContinuousLinearMap.sub_comp, ContinuousLinearMap.comp_sub, sub_eq_add_neg]
-  have htri := ContinuousLinearMap.eSchattenNorm_rpow_add_le_two_mul
+  have htri := ContinuousLinearMap.eSchattenNorm_rpow_add_le
     (Lp.indicatorCLM ℂ 2 volume hΛ ∘L leftConvolutionOperator hF hG₁ ∘L
       Lp.indicatorCLM ℂ 2 volume hΛ.compl)
     (-(Lp.indicatorCLM ℂ 2 volume hΛ ∘L leftConvolutionOperator hF hG₂ ∘L
@@ -899,7 +896,7 @@ theorem SobolevSchattenBound.exists_forall_eSchattenNorm_halfLine_le
     (ENNReal.ofReal_pos.2 hq).ne' (ENNReal.ofReal_le_one.2 hq1)
   rw [ENNReal.toReal_ofReal hq.le, ContinuousLinearMap.eSchattenNorm_neg, ← hop] at htri
   refine htri.trans ?_
-  rw [mul_assoc, mul_assoc, add_mul]
+  rw [mul_assoc, add_mul]
   gcongr
   · rw [← mul_assoc]
     exact hC₁' l l u F _ hl hFc hFs (fun x ↦ rfl) Λ hΛ hΛ' hF hG₁
@@ -964,10 +961,10 @@ theorem SobolevSchattenBound.exists_forall_eSchattenNorm_indicatorCLM_comp_leftS
   obtain ⟨A, hA⟩ := exists_forall_norm_iteratedDeriv_le (hψ (⌈1 / q⌉₊ + 1)) hψc
   set D : ℝ := ((⌈1 / q⌉₊ + 1 : ℕ) + 1) * A *
     ∑ k ∈ Finset.range (⌈1 / q⌉₊ + 1 + 1), (2 * β) ^ k
-  have hfin : 4 * C * ENNReal.ofReal D ^ q ≠ ∞ :=
+  have hfin : 2 * C * ENNReal.ofReal D ^ q ≠ ∞ :=
     ENNReal.mul_ne_top (ENNReal.mul_ne_top ENNReal.ofNat_ne_top hC)
       (ENNReal.rpow_ne_top_of_nonneg hq.le ENNReal.ofReal_ne_top)
-  refine ⟨(4 * C * ENNReal.ofReal D ^ q).toReal, fun l a hl ↦ ?_⟩
+  refine ⟨(2 * C * ENNReal.ofReal D ^ q).toReal, fun l a hl ↦ ?_⟩
   set B : ℝ≥0∞ := ⨆ k ∈ Finset.range (⌈1 / q⌉₊ + 2), ⨆ w ∈ Icc (a - β / 2) (a + 3 * β / 2),
     ‖iteratedDeriv k (smoothedIndicator l) w‖ₑ
   -- the function `φ = ψ (· - a - β / 2) * f_l`, which agrees with `f_l` on `[a, a + β]`
@@ -1026,13 +1023,13 @@ theorem SobolevSchattenBound.exists_forall_eSchattenNorm_indicatorCLM_comp_leftS
           leftConvolutionOperator hφ (memLp_sineKernel l).ofReal ∘L Lp.indicatorCLM ℂ 2 volume
             (measurableSet_Icc : MeasurableSet (Icc a (a + β))).compl).eSchattenNorm
         (ENNReal.ofReal q) ^ q
-    _ ≤ 2 * (C * ENNReal.ofReal (Real.log l) * symbolNorm (⌈1 / q⌉₊ + 1) β φ ^ q +
-          C * ENNReal.ofReal (Real.log l) * symbolNorm (⌈1 / q⌉₊ + 1) β φ ^ q) :=
+    _ ≤ C * ENNReal.ofReal (Real.log l) * symbolNorm (⌈1 / q⌉₊ + 1) β φ ^ q +
+          C * ENNReal.ofReal (Real.log l) * symbolNorm (⌈1 / q⌉₊ + 1) β φ ^ q :=
       hsplit.trans (by gcongr)
-    _ ≤ 2 * (C * ENNReal.ofReal (Real.log l) * (ENNReal.ofReal D * B) ^ q +
-          C * ENNReal.ofReal (Real.log l) * (ENNReal.ofReal D * B) ^ q) := by
+    _ ≤ C * ENNReal.ofReal (Real.log l) * (ENNReal.ofReal D * B) ^ q +
+          C * ENNReal.ofReal (Real.log l) * (ENNReal.ofReal D * B) ^ q := by
       gcongr
-    _ = ENNReal.ofReal ((4 * C * ENNReal.ofReal D ^ q).toReal * Real.log l) * B ^ q := by
+    _ = ENNReal.ofReal ((2 * C * ENNReal.ofReal D ^ q).toReal * Real.log l) * B ^ q := by
       rw [ENNReal.ofReal_mul ENNReal.toReal_nonneg, ENNReal.ofReal_toReal hfin,
         ENNReal.mul_rpow_of_nonneg _ _ hq.le]
       ring

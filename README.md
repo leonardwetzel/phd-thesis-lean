@@ -101,8 +101,8 @@ statement is equivalent to the corresponding one above.
 | §2.2.1–2.2.2 | singular values, compact operators | `ForMathlib/Analysis/Normed/Operator/ApproxNumber.lean`, `ForMathlib/Analysis/InnerProductSpace/{ApproxNumber,SchmidtBasis,Spectrum}.lean`, `Schatten/SingularValueSeq.lean` | proved; the singular values (2.39) as printed, `s_{j+1}(T) = a_j(T)`, and the singular value decomposition (2.40)–(2.42) |
 | — | `h(A)` for compact self-adjoint `A` | `ForMathlib/Analysis/InnerProductSpace/EigenCalculus.lean` | proved: construction, algebra, agreement with mathlib's continuous functional calculus, `h(A)` trace class iff the eigenvalue sum converges, `tr h(A)` = eigenvalue sum |
 | §2.2.3 | Schatten classes, trace, Proposition 2.2.1, (2.42) | `ForMathlib/Analysis/InnerProductSpace/Schatten/` | proved, with two exceptions below |
-| (2.44) | `q`-triangle inequality | `Schatten/QuasiTriangle.lean`, `Schatten/OrthogonalSum.lean`, `ForMathlib/MeasureTheory/Function/LpSpace/IndicatorCLMSum.lean` | Proved for positive operators and for (countably many) operators with mutually orthogonal ranges, in particular for `1_{⋃ S_i} X = ∑ 1_{S_i} X`; for arbitrary operators only with the constant `2`. |
-| (2.45) | Hölder inequality | `Schatten/Defs.lean`, `TraceClass.lean`, `Holder.lean` | Proved in the cases used in the thesis (`(p, ∞)` and `(2, 2; 1)`); in general only up to a factor `2`. |
+| (2.44) | `q`-triangle inequality | `Schatten/QuasiTriangleGeneral.lean`, `SelfAdjointQuasiTriangle.lean`, `Dilation.lean`, `QuasiTriangle.lean`, `OrthogonalSum.lean`, `ForMathlib/MeasureTheory/Function/LpSpace/IndicatorCLMSum.lean` | proved for all operators between complex Hilbert spaces (`ContinuousLinearMap.eSchattenNorm_rpow_add_le`): first for positive operators, then for self-adjoint ones through positive and negative parts and Weyl's monotonicity principle, then for all operators through the self-adjoint dilation; also for countably many operators with mutually orthogonal ranges, in particular for `1_{⋃ S_i} X = ∑ 1_{S_i} X`, as used in (4.97) and (4.146) |
+| (2.45) | Hölder inequality | `Schatten/HolderGeneral.lean`, `Horn.lean`, `ForMathlib/Analysis/MeanInequalities/LogMajorization.lean` | proved for all exponents `p, p₁, p₂ ∈ (0, ∞]` (`ContinuousLinearMap.eSchattenNorm_comp_le_mul`), by Horn's inequality `∏_{k<n} s_k(ST) ≤ ∏_{k<n} s_k(S) s_k(T)` (through determinants of finite-dimensional compressions) and Weyl's majorant theorem |
 | §2.2.4 | Sobolev and lattice norms, Remark 2.2.2 (ii) | `Preliminaries/SobolevNorms.lean`, `SobolevEmbedding.lean` | definitions; Remark 2.2.2 (ii) is proved in the case used in (4.104), `‖u‖_{H^s(I)} ≤ C ‖u‖_{H^{⌊s⌋+1}(I)}`, with a constant which does not depend on the interval `I` |
 | Lemmas 2.2.3, 2.2.4 | estimates of Birman and Solomyak | `Literature/BirmanSolomyak.lean`, `FirstMainResult/RestrictedIntegralOperator.lean`, `LatticeBoundApplication.lean`, `FourierMultiplierOperators.lean` | the estimates (2.59), (2.63) of [BS80], [BS77] are stated as hypotheses; derived from them: (4.102), also for the operators `1_I Z` on `L²(ℝ)`, Lemma 2.2.4 as printed (for `f, g ∈ L²`), and (4.141) |
 | — | integral operators with `L²` kernels | `Schatten/IntegralOperator.lean`, `Schatten/IntegralOperatorComp.lean` | proved (Hilbert–Schmidt norm = `L²` norm of the kernel, adjoint, composition, restriction by indicator functions) |
@@ -155,10 +155,10 @@ each of the five propositions follows from its source.
 
 The statements of the numbered theorems and lemmas are those of the thesis (with the corrections
 of the erratum), and the proofs follow its chain of lemmas. Where the formal proof of a statement
-is not the printed one, the printed computation itself is *not* what has been checked. Only one
-place remains where the printed text could not be followed for lack of theory in mathlib: (2.44),
-(2.45) in full generality. Elsewhere the printed argument is formalized as well, or the formal
-argument is the simpler one. In short:
+is not the printed one, the printed computation itself is *not* what has been checked. No place
+remains where the printed text could not be followed for lack of theory in mathlib: at every
+deviation listed below, the printed argument is formalized as well, or the formal argument is the
+simpler one. In short:
 
 * **Definitions.** `P_{B,Γ}` is defined as `V 1_Γ V†` with the isometry `V = U†` onto the lowest
   Landau level, and shown to be a sub-projection of the spectral projection `1_{{B}}(H_B)`, with
@@ -173,8 +173,8 @@ argument is the simpler one. In short:
   well and, for every `C¹` potential, shown to be the same space by interior elliptic regularity
   (`Preliminaries/MagneticSobolevRegularity.lean`). With this domain, Proposition 2.1.1 is proved
   including the domains that the printed proof omits.
-* **(2.44), (2.45).** Proved in the cases that are used; the `q`-triangle inequality for two
-  arbitrary operators only with the constant `2`.
+* **(2.44), (2.45).** The thesis quotes both inequalities from Birman and Solomyak; here they are
+  proved in full generality (see the table above) and applied as printed.
 * **Lemma 2.3.3, Lemma A.3.2.** Other, simpler elementary arguments (the inequality quoted from
   [Top01] is proved; no cosine integral).
 * **Lemma 1 of the erratum for `p = 1`.** `tr (T_l - T_l²) ≤ C l` is proved by computing
@@ -201,8 +201,8 @@ argument is the simpler one. In short:
   `X X† = (2π)⁻¹ E E†` for `X = T_l' - T_l''` and the operator `E` of (2.62), by Parseval's
   identity. Lemma 2.2.4 (with the operator `f F g F*`, where the inner `F` acts on an `L¹`
   function) and the identity (4.141) are also proved as printed, with the factor `(2π)^(-1/2)` in
-  `f F g F* = E_{f,g} F*` noted in the erratum, and give (4.145) along the printed route, up to
-  the constant `2` of the `q`-triangle inequality (`FirstMainResult/FourierMultiplierOperators.lean`).
+  `f F g F* = E_{f,g} F*` noted in the erratum, and give (4.145) along the printed route
+  (`FirstMainResult/FourierMultiplierOperators.lean`).
 * **Lemma 4.3.2, estimates (4.104)–(4.121).** The proof used for the main results (for all
   dilates `βΓ`) works in the unscaled variables, with Gaussian weights per block and pointwise
   bounds instead of (4.117)–(4.119) and (A.29). The printed estimates (4.103)–(4.122), with (A.4),

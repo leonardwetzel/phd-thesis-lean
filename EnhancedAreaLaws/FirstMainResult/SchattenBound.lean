@@ -60,8 +60,6 @@ cites:
   thesis: by scaling, the bound (2.59) of Lemma 2.2.3 holds for intervals shorter than `1` with
   the factor `1` in place of `|I| ^ γ`, and with this remark the printed proof applies to all
   `l ≥ 2`.
-* The `q`-triangle inequality for two arbitrary operators is used with the constant `2`,
-  `‖S + T‖_q ^ q ≤ 2 (‖S‖_q ^ q + ‖T‖_q ^ q)`; the constants do not matter here.
 * The estimate (4.147) needs (A.4) for the derivatives of `f_l` in addition to (A.3), which is
   the only estimate quoted there.
 * `EnhancedAreaLaws.SchattenBound β` is a statement about `1_{(βΓ)ᶜ} T_l 1_{βΓ}`, the adjoint of
@@ -311,7 +309,7 @@ theorem exists_forall_eSchattenNorm_indicatorCLM_comp_momentumBoxOperator_le
   obtain ⟨Cc, hCc⟩ :=
     hSob.exists_forall_tsum_eSchattenNorm_indicatorCLM_comp_leftSineOperator_le hβ hq hq1
   have hlog2 : 0 < Real.log 2 := Real.log_pos one_lt_two
-  refine ⟨2 * (2 * Ca) + 4 * (|Cb| / Real.log 2) + 4 * |Cc|, by positivity, fun l hl hlβ ↦ ?_⟩
+  refine ⟨2 * Ca + |Cb| / Real.log 2 + |Cc|, by positivity, fun l hl hlβ ↦ ?_⟩
   have hl1 : 1 ≤ l := by linarith
   have hl0 : 0 < l := by linarith
   have hlogl : Real.log 2 ≤ Real.log l := Real.log_le_log zero_lt_two hl
@@ -377,21 +375,19 @@ theorem exists_forall_eSchattenNorm_indicatorCLM_comp_momentumBoxOperator_le
     refine (eSchattenNorm_rpow_indicatorCLM_comp_comp_indicatorCLM_compl_le hβ hq
       (by linarith) _).trans ((hCc l hl).trans (ENNReal.ofReal_le_ofReal ?_))
     exact mul_le_mul_of_nonneg_right (le_abs_self _) hX
-  have h1 := ContinuousLinearMap.eSchattenNorm_rpow_add_le_two_mul
+  have h1 := ContinuousLinearMap.eSchattenNorm_rpow_add_le
     (P ∘L (momentumBoxOperator one_pos l - leftGaussOperator l) ∘L Q)
     (P ∘L (leftGaussOperator l - leftSineOperator l) ∘L Q + P ∘L leftSineOperator l ∘L Q)
     hp₀ hp₁
-  have h2 := ContinuousLinearMap.eSchattenNorm_rpow_add_le_two_mul
+  have h2 := ContinuousLinearMap.eSchattenNorm_rpow_add_le
     (P ∘L (leftGaussOperator l - leftSineOperator l) ∘L Q) (P ∘L leftSineOperator l ∘L Q)
     hp₀ hp₁
   rw [ENNReal.toReal_ofReal hq.le] at h1 h2
   rw [hdec]
   refine h1.trans ?_
-  refine (mul_le_mul' le_rfl (add_le_add ha (h2.trans
-    (mul_le_mul' le_rfl (add_le_add hb hc))))).trans_eq ?_
-  rw [← ENNReal.ofReal_add (by positivity) (by positivity), ← ENNReal.ofReal_ofNat 2,
-    ← ENNReal.ofReal_mul zero_le_two, ← ENNReal.ofReal_add (by positivity) (by positivity),
-    ← ENNReal.ofReal_mul zero_le_two]
+  refine (add_le_add ha (h2.trans (add_le_add hb hc))).trans_eq ?_
+  rw [← ENNReal.ofReal_add (by positivity) (by positivity),
+    ← ENNReal.ofReal_add (by positivity) (by positivity)]
   congr 1
   ring
 

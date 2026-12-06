@@ -73,9 +73,12 @@ public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.LinearPMap.
 public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.AdjointCompSelf
 public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.Defect
 public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.Defs
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.Dilation
 public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.Exponent
 public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.HilbertSchmidt
 public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.Holder
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.HolderGeneral
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.Horn
 public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.IntegralOperator
 public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.IntegralOperatorComp
 public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.IntegralOperatorTrace
@@ -87,7 +90,9 @@ public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.Mo
 public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.OrthogonalSum
 public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.Positive
 public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.QuasiTriangle
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.QuasiTriangleGeneral
 public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.RankOneIntegral
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.SelfAdjointQuasiTriangle
 public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.SingularValueSeq
 public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.TraceClass
 public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.TraceClassIff
@@ -95,6 +100,7 @@ public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.Tr
 public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.SchmidtBasis
 public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Spectrum
 public import EnhancedAreaLaws.ForMathlib.Analysis.MeanInequalities
+public import EnhancedAreaLaws.ForMathlib.Analysis.MeanInequalities.LogMajorization
 public import EnhancedAreaLaws.ForMathlib.Analysis.Normed.Operator.ApproxNumber
 public import EnhancedAreaLaws.ForMathlib.Analysis.SpecialFunctions.BinaryEntropy
 public import EnhancedAreaLaws.ForMathlib.Analysis.SpecialFunctions.HarmonicOscillator

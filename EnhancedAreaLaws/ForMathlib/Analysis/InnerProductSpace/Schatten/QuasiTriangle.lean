@@ -37,10 +37,9 @@ The proof combines McCarthy's inequality with the fact that `S† ∘L S + T† 
 * `ContinuousLinearMap.eSchattenNorm_rpow_add_le_two_mul`: for arbitrary operators between normed
   spaces, the `p`-triangle inequality holds up to a factor `2`.
 
-## TODO
-
-The `p`-triangle inequality with constant `1` for arbitrary (not necessarily positive) operators
-between Hilbert spaces (Rotfel'd, McCarthy).
+The `p`-triangle inequality for arbitrary operators between complex Hilbert spaces is
+`ContinuousLinearMap.eSchattenNorm_rpow_add_le` in `QuasiTriangleGeneral.lean`; its proof reduces it
+to the positive case proved here.
 -/
 
 @[expose] public section

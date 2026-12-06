@@ -28,9 +28,9 @@ The following cases of Hölder's inequality with constant `1` are available else
 
 * `ContinuousLinearMap.tsum_approxNumber_comp_rpow_le`: Hölder's inequality up to the factor `2`.
 
-## TODO
-
-Hölder's inequality with constant `1` for all exponents (Horn's inequality).
+Hölder's inequality with constant `1` for all exponents, for operators between complex Hilbert
+spaces, is `ContinuousLinearMap.eSchattenNorm_comp_le_mul` in `HolderGeneral.lean`; its proof uses
+Horn's inequality.
 -/
 
 public section

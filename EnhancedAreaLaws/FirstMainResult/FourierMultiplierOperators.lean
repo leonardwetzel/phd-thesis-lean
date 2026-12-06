@@ -9,6 +9,7 @@ public import Mathlib
 public import EnhancedAreaLaws.FirstMainResult.BlockTraces
 public import EnhancedAreaLaws.FirstMainResult.LatticeBoundApplication
 public import EnhancedAreaLaws.ForMathlib.Analysis.Fourier.L2Multiplier
+public import EnhancedAreaLaws.ForMathlib.Analysis.InnerProductSpace.Schatten.QuasiTriangleGeneral
 
 /-!
 # The operators `S_l`, `K_l` and `f ℱ g ℱ*` (thesis, Lemma 2.2.4, Sections 4.2 and 4.3)
@@ -93,10 +94,6 @@ the comparison `X X† = (2π)⁻¹ • E E†` follows from the corrected print
 * The identity `f ℱ g ℱ* = E_{f,g} ℱ*` in the proof of Lemma 2.2.4 holds with the factor
   `(2π) ^ (-1/2)` on the right-hand side, as noted in the erratum. Since `(2π) ^ (-1/2) ≤ 1`, the
   estimate (2.64) holds as printed.
-* The first inequality of (4.145) is the `q`-triangle inequality (2.44) for two operators. The
-  project has it only with the constant `2`
-  (`ContinuousLinearMap.eSchattenNorm_rpow_add_le_two_mul`), so (4.145) is proved with the factor
-  `2` in front of `‖1_Γ T_l'' 1_{Γᶜ}‖_q ^ q`.
 * Within this file, `L²` denotes `Lp ℂ 2 (volume : Measure ℝ)` and `ℱ` denotes `angularFourierₗᵢ`
   as a continuous linear map; `ℱ†` is its adjoint `ℱ*`.
 -/
@@ -1008,27 +1005,26 @@ theorem exists_forall_eSchattenNorm_rpow_leftGaussOperator_sub_le_mul
       ring
 
 /-- **Estimate (4.145)**, given the estimate (2.63): for `0 < q ≤ 1`, `l ≥ 1` and every measurable
-set `Γ`, `‖1_Γ T_l' 1_{Γᶜ}‖_q ^ q ≤ 2 ‖1_Γ T_l'' 1_{Γᶜ}‖_q ^ q + C l`. The thesis has the factor `1`
-instead of `2`, by the `q`-triangle inequality (2.44); the project has the `q`-triangle inequality
-for two arbitrary operators only with the constant `2`. -/
+set `Γ`, `‖1_Γ T_l' 1_{Γᶜ}‖_q ^ q ≤ ‖1_Γ T_l'' 1_{Γᶜ}‖_q ^ q + C l`, by the `q`-triangle inequality
+(2.44). -/
 theorem exists_forall_eSchattenNorm_rpow_indicatorCLM_comp_leftGaussOperator_le
     (h : BirmanSolomyakLatticeBound) {q : ℝ} (hq : 0 < q) (hq1 : q ≤ 1) :
     ∃ C : ℝ, ∀ l : ℝ, 1 ≤ l → ∀ {Γ : Set ℝ} (hΓ : MeasurableSet Γ),
       (Lp.indicatorCLM ℂ 2 volume hΓ ∘L leftGaussOperator l ∘L
           Lp.indicatorCLM ℂ 2 volume hΓ.compl).eSchattenNorm (ENNReal.ofReal q) ^ q ≤
-        2 * (Lp.indicatorCLM ℂ 2 volume hΓ ∘L leftSineOperator l ∘L
+        (Lp.indicatorCLM ℂ 2 volume hΓ ∘L leftSineOperator l ∘L
           Lp.indicatorCLM ℂ 2 volume hΓ.compl).eSchattenNorm (ENNReal.ofReal q) ^ q +
           ENNReal.ofReal (C * l) := by
   obtain ⟨C, hC⟩ := h.exists_forall_eSchattenNorm_rpow_leftGaussOperator_sub_le_mul hq
     (by linarith)
-  refine ⟨2 * C, fun l hl Γ hΓ ↦ ?_⟩
+  refine ⟨C, fun l hl Γ hΓ ↦ ?_⟩
   set P : L² →L[ℂ] L² := Lp.indicatorCLM ℂ 2 volume hΓ
   set Q : L² →L[ℂ] L² := Lp.indicatorCLM ℂ 2 volume hΓ.compl
   have hdec : P ∘L leftGaussOperator l ∘L Q =
       P ∘L leftSineOperator l ∘L Q + P ∘L (leftGaussOperator l - leftSineOperator l) ∘L Q := by
     simp only [ContinuousLinearMap.sub_comp, ContinuousLinearMap.comp_sub]
     abel
-  have h₂ := ContinuousLinearMap.eSchattenNorm_rpow_add_le_two_mul
+  have h₂ := ContinuousLinearMap.eSchattenNorm_rpow_add_le
     (P ∘L leftSineOperator l ∘L Q) (P ∘L (leftGaussOperator l - leftSineOperator l) ∘L Q)
     (ENNReal.ofReal_pos.2 hq).ne' (ENNReal.ofReal_le_one.2 hq1)
   rw [ENNReal.toReal_ofReal hq.le] at h₂
@@ -1037,14 +1033,7 @@ theorem exists_forall_eSchattenNorm_rpow_indicatorCLM_comp_leftGaussOperator_le
     (ENNReal.rpow_le_rpow (Lp.eSchattenNorm_indicatorCLM_comp_comp_indicatorCLM_le _ _ _ _)
       hq.le).trans (hC l hl)
   rw [hdec]
-  refine h₂.trans ?_
-  rw [mul_add]
-  gcongr
-  calc 2 * (P ∘L (leftGaussOperator l - leftSineOperator l) ∘L Q).eSchattenNorm
-        (ENNReal.ofReal q) ^ q
-    _ ≤ 2 * ENNReal.ofReal (C * l) := by gcongr
-    _ = ENNReal.ofReal (2 * C * l) := by
-      rw [← ENNReal.ofReal_ofNat 2, ← ENNReal.ofReal_mul zero_le_two, mul_assoc]
+  exact h₂.trans (add_le_add le_rfl h₃)
 
 end BirmanSolomyakLatticeBound
 
